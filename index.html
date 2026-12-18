@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="themes/oil/theme.css">
 <link rel="stylesheet" href="assets/responsive.css">
 </head><body>
-<div id="loginView" class="login hidden"><div class="logo" id="loginLogo" style="width:48px;height:48px;margin-bottom:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-<h2 style="margin:0 0 4px" id="loginTitle">评论后台</h2><p class="sub" style="margin-top:0">登录你的 Waline 管理员账号</p>
-<label>Waline 服务地址</label><input id="server" type="url" placeholder="https://your-waline.example.com">
+<div id="loginView" class="login hidden"><div class="loginHead"><div class="logo" id="loginLogo" style="width:48px;height:48px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+<h2 style="margin:14px 0 4px" id="loginTitle">评论后台</h2><p class="sub" style="margin-top:0">登录你的 Waline 管理员账号</p></div>
+
 <label>邮箱</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
 <label>密码</label><input id="pwd" type="password" autocomplete="current-password">
-<div class="err" id="loginErr"></div><button class="btn pri" onclick="login()">登录</button>
-<p class="sub" style="text-align:center"><a href="?demo=1">演示模式</a></p></div>
+<details class="adv" id="advBox"><summary>高级设置</summary><label>Waline 服务地址</label><input id="server" type="url" placeholder="https://your-waline.example.com"></details><div class="err" id="loginErr"></div><button class="btn pri" onclick="login()">登录</button>
+<p class="sub hidden" id="demoLink" style="text-align:center"><a href="?demo=1">演示模式</a></p></div>
 
 <div id="app" class="wrap hidden">
 <header><div class="brand"><span class="logo" id="siteLogo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div style="min-width:0"><div class="ttl" id="siteTitle">评论后台</div><div class="sub" id="who"></div></div></div>

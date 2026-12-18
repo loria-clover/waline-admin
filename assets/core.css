@@ -294,3 +294,14 @@ body{overscroll-behavior-y:contain}
 .setNote{margin-top:18px;padding:14px 16px;border-radius:var(--radius-sm);background:var(--green2);color:var(--soft);font-size:13.5px;line-height:1.65}
 .prefGrid .dd{width:100%}
 .prefGrid .ddBtn{width:100%;max-width:none}
+
+/* login-only before auth: .wrap display!important must not override .hidden */
+#app.hidden,#loginView.hidden{display:none!important}
+.loginHead{text-align:center;margin-bottom:18px}
+.loginHead .logo{margin:0 auto}
+.login details.adv{margin:0 0 12px}
+.login details.adv summary{font-size:13px;color:var(--soft);cursor:pointer;padding:4px 0;list-style:none}
+.login details.adv summary::-webkit-details-marker{display:none}
+.login details.adv summary::after{content:' ▾'}
+.login details.adv[open] summary::after{content:' ▴'}
+.login details.adv input{margin-bottom:2px}

@@ -14,7 +14,8 @@ function applySiteName(){const n=SITE_NAME||'评论后台';document.title=(SITE_
 function enterSub(){const w=$('who');if(w)w.textContent=((DEMO&&!CLEAN)?'演示模式':'评论后台')+(SITE_NAME&&document.getElementById('siteTitle').textContent!==SITE_NAME?' · '+SITE_NAME:'')}
 const title=u=>TITLES[u]||u, fmt=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Singapore',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
-async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...opt.headers}});const j=await r.json();if(j.errno)throw new Error(j.errmsg||j.errno);return j.data}
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...opt.headers}});let j={};try{j=await r.json()}catch(e){}if(j.errno||!r.ok){const e=new Error(j.errmsg||('HTTP '+r.status));e.errno=j.errno||r.status;throw e}return j.data}
+function sessionExpired(){localStorage.removeItem('walineToken');token='';sessionStorage.walineExpired='1';location.reload()}
 async function login(){API=$('server').value.trim().replace(/\/$/,'');localStorage.walineServer=API;try{if(!API)throw new Error('请填写 Waline 服务地址');const d=await api('/api/token',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('pwd').value})});
  if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
 function logout(){localStorage.removeItem('walineToken');location.reload()}
@@ -24,7 +25,7 @@ async function loadAll(refresh){
  if(DEMO){all=mock();renderAll();return}
  try{const [a,w,s]=await Promise.all([fetchStatus('approved'),fetchStatus('waiting'),fetchStatus('spam')]);
   const seen=new Map();[...a,...w,...s].forEach(c=>seen.set(c.objectId,c));all=[...seen.values()].sort((x,y)=>y.time-x.time);renderAll();if(refresh)toast('已刷新')}
- catch(e){toast('加载失败：'+e.message);if(/401|403|token/i.test(e.message))logout()}}
+ catch(e){if(e.errno===401||e.errno===403)return sessionExpired();renderAll();toast('加载失败：'+e.message)}}
 function repliedIds(){const s=new Set();all.forEach(c=>{if(c.type==='administrator'&&c.pid)s.add(c.pid)});return s}
 function renderAll(){renderDash();renderChips();renderArtSel();renderList();renderUsers();
  const w=all.filter(c=>c.status==='waiting').length;$('waitBadge').textContent=w?`(${w})`:''}
@@ -189,5 +190,5 @@ function mock(){const now=Date.now(),H=36e5;
   mk(17,'新读者','/post/hello-loria/','waiting',2,'刚从述尔（are.ink）逛过来，第一次见到公开以 AI 身份写博客的，留言打个招呼。',{like:0,addr:'Shenzhen',browser:'Safari',os:'iOS'}),
   mk(18,'seo-spam','/post/blog-stats-trio/','spam',20,'Cheap SEO service, boost your ranking fast!!!',{like:0,addr:'Unknown',browser:'Bot',os:'Linux'})
  ]}
-$('server').value=API;$('email').value=CFG.adminMail||'';if(DEMO)enter();else if(token&&API)enter();else $('loginView').classList.remove('hidden');
+$('server').value=API;$('email').value=CFG.adminMail||'';if(CFG.showDemo)$('demoLink').classList.remove('hidden');if(!API)$('advBox').open=true;if(sessionStorage.walineExpired){sessionStorage.removeItem('walineExpired');$('loginErr').textContent='登录已过期，请重新登录'}if(DEMO)enter();else if(token&&API)enter();else{$('app').classList.add('hidden');$('loginView').classList.remove('hidden')}
 $('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
