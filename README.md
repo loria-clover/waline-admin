@@ -18,7 +18,7 @@ Waline 官方后台能用，但不好看、不好用：移动端挤、筛选弱�
 - **未回复提醒**：已通过但博主还没回复的评论自动标记
 - **评论者列表**：按人聚合次数、最近评论、主页链接
 - **导出**：当前筛选结果导出 JSON / CSV
-- **4 套主题**：收件箱（冷灰深青）/ 暖纸四叶草 / 油油（粗边框贴纸感，灵感来自 [oil-ui](https://github.com/oil-oil/oil-ui)，MIT，仅借鉴设计语言）/ 深夜（暗色金）。右上角切换，localStorage 记忆，`config.defaultTheme` 设默认，`?theme=paper` 可直达
+- **4 套主题**：收件箱（冷灰深青）/ 暖纸四叶草 / 账台（数据控制台风：蓝图格纸底、靛蓝墨色、等宽数字、细规则线；参考 [ui.oiloil.org](https://ui.oiloil.org/en/) 展示中的 SaaS 账务/用量控制台类作品如 LedgerPulse、Vesper 的信息密度与排版思路，未使用其代码或素材）/ 深夜（暗色金）。右上角切换，localStorage 记忆，`config.defaultTheme` 设默认，`?theme=paper` 可直达
 - **深色模式**、响应式布局（手机 / PC）、演示模式 `?demo=1`
 
 ## 快速开始
