@@ -491,6 +491,25 @@ body[data-theme=morning].dark input[type=checkbox]{border-color:#3a4249;backgrou
  .exportGrp .btn{font-size:13px;padding:0 9px}
 }
 @media(max-width:720px){.filterBar .dd{flex:0 1 118px;min-width:104px}.filterBar .ddBtn{width:100%}}
+/* ===== v7: one left edge — title / nav / cards aligned ===== */
+.wrap{padding-left:22px!important;padding-right:22px!important}
+header{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+nav{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+section{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.cards,.panel,.toolbar,.filterBar,.cmt{margin-left:0!important;margin-right:0!important}
+/* card-style headers (tower/midnight): card bleeds out, logo still aligns with cards */
+body[data-theme=tower] header,body[data-theme=midnight] header{padding-left:20px!important;padding-right:20px!important;margin-left:-20px!important;margin-right:-20px!important}
+/* paper keeps its centered journal masthead by design */
+@media(max-width:640px){
+ .wrap{padding-left:14px!important;padding-right:14px!important}
+ body[data-theme=tower] header,body[data-theme=midnight] header{padding-left:14px!important;padding-right:14px!important;margin-left:-14px!important;margin-right:-14px!important}
+}
+/* checkbox tick contrast: light-green dark-mode fills need a dark tick, not white */
+body.dark{--check-fg:#10160f}
+body[data-theme=oil]{--check-fg:#1a1a2e}
+input[type=checkbox]:checked::after{content:"✓";width:auto;height:auto;background:none;clip-path:none;
+ color:var(--check-fg);font-size:13px;font-weight:800;line-height:1}
+.checkPill input[type=checkbox]:checked::after{font-size:12px}
 </style></head><body>
 <div id="loginView" class="login hidden"><div class="logo" id="loginLogo" style="width:48px;height:48px;font-size:22px;margin-bottom:14px">W</div>
 <h2 style="margin:0 0 4px" id="loginTitle">评论后台</h2><p class="sub" style="margin-top:0">登录你的 Waline 管理员账号</p>
