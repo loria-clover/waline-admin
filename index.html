@@ -1,0 +1,185 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Waline 评论后台</title><meta name="theme-color" content="#f7f8fa"><script src="config.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><path d='M28 32h44M28 50h44M28 68h26' stroke='white' stroke-width='9' stroke-linecap='round'/></svg>">
+<style>
+:root{--bg:#f7f8fa;--card:#ffffff;--ink:#1c2430;--soft:#68707d;--line:#e3e7ee;--green:#0f766e;--green2:#e6f4f1;--amber:#b45309;--amberbg:#fef3c7;--red:#b91c1c;--redbg:#fee2e2;--shadow:0 1px 3px rgba(20,30,50,.06)}
+body.dark{--bg:#12161d;--card:#1a2029;--ink:#e8ecf2;--soft:#98a2b3;--line:#2a323f;--green:#2dd4bf;--green2:#123330;--amberbg:#3a2c10;--redbg:#3a1d1d;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.6}
+a{color:var(--green);text-decoration:none}button{font-family:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 64px}
+header{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.ttl{font-size:20px;font-weight:750;letter-spacing:-.01em}.sub{color:var(--soft);font-size:13px}.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 14px;font-size:14px}
+.btn:hover{border-color:var(--green);color:var(--green)}.btn.pri{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.danger:hover{border-color:var(--red);color:var(--red)}.btn.sm{padding:3px 10px;font-size:13px}
+nav{display:flex;gap:4px;margin:16px 0;border-bottom:1px solid var(--line)}
+nav button{border:0;background:transparent;color:var(--soft);padding:8px 16px;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button.on{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{font-size:28px;display:block;line-height:1.2;font-variant-numeric:tabular-nums}.stat span{color:var(--soft);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);margin:14px 0}
+.panel h3{margin:0 0 12px;font-size:16px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.bar .nm{width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{flex:1;height:8px;background:var(--green2);border-radius:99px}.bar .fl{height:100%;background:var(--green);border-radius:99px;min-width:4px}
+.trend{display:flex;align-items:flex-end;gap:8px;height:90px;padding-top:8px}.trend div{flex:1;background:var(--green);border-radius:5px 5px 0 0;min-height:4px;opacity:.88;position:relative}
+.trend div i{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--soft)}
+.tlab{display:flex;gap:8px}.tlab span{flex:1;text-align:center;font-size:12px;color:var(--soft)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:5px 13px;font-size:14px}
+.chip.on{background:var(--green2);color:var(--green);border-color:var(--green);font-weight:700}
+.cmt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow)}
+.cmt.linkapp,.cmt.waiting{border-left:3px solid var(--amber)}.cmt.spam{opacity:.62}
+.chead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chead img{width:34px;height:34px;border-radius:50%}
+.nick{font-weight:700}.meta{color:var(--soft);font-size:13px}.body{margin:8px 0 4px;word-break:break-word}.body p{margin:4px 0}
+.tag{font-size:12px;border-radius:99px;padding:1px 9px;background:var(--green2);color:var(--green)}
+.tag.amber{background:var(--amberbg);color:var(--amber)}.tag.red{background:var(--redbg);color:var(--red)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.replybox{margin-top:10px;display:none}.replybox.open{display:block}.replybox textarea{width:100%;min-height:76px;resize:vertical}
+.pager{display:flex;gap:8px;justify-content:center;margin:18px 0;align-items:center}
+.login{max-width:400px;margin:10vh auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;box-shadow:var(--shadow)}
+.login input{width:100%;margin:6px 0 12px}.login label{font-size:13px;color:var(--soft)}.login .btn{width:100%;padding:10px}
+.err{color:var(--red);font-size:14px;min-height:20px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 20px;border-radius:99px;font-size:14px;display:none;z-index:9}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.hidden{display:none!important}.empty{text-align:center;color:var(--soft);padding:40px 0}
+@media(max-width:640px){.wrap{padding:16px 12px 50px}.bar .nm{width:52%}.cards{grid-template-columns:repeat(3,1fr)}.stat b{font-size:22px}input[type=search]{flex:1}nav button{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="loginView" class="login hidden"><div class="logo" style="width:48px;height:48px;font-size:22px;margin-bottom:14px">W</div>
+<h2 style="margin:0 0 4px">Waline 评论后台</h2><p class="sub" style="margin-top:0">登录你的 Waline 管理员账号</p>
+<label>Waline 服务地址</label><input id="server" type="url" placeholder="https://your-waline.example.com">
+<label>邮箱</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
+<label>密码</label><input id="pwd" type="password" autocomplete="current-password">
+<div class="err" id="loginErr"></div><button class="btn pri" onclick="login()">登录</button>
+<p class="sub" style="text-align:center"><a href="?demo=1">演示模式</a></p></div>
+
+<div id="app" class="wrap hidden">
+<header><span class="logo">W</span><div><div class="ttl">Waline 评论后台</div><div class="sub" id="who"></div></div><div class="sp"></div>
+<button class="btn" onclick="loadAll(true)">刷新</button><button class="btn" onclick="document.body.classList.toggle('dark');localStorage.dark=document.body.classList.contains('dark')?'1':''">深色</button>
+<button class="btn" onclick="logout()">退出</button></header>
+<nav><button data-tab="dash" class="on" onclick="tab('dash')">概览</button><button data-tab="list" onclick="tab('list')">评论 <span id="waitBadge"></span></button>
+<button data-tab="users" onclick="tab('users')">评论者</button></nav>
+
+<section id="tab-dash"><div class="cards" id="stats"></div>
+<div class="panel"><h3>近 7 天</h3><div class="trend" id="trend"></div><div class="tlab" id="tlab"></div></div>
+<div class="panel"><h3>文章维度</h3><div id="byArticle"></div></div>
+<div class="panel"><h3>待处理</h3><div id="todo"></div></div></section>
+
+<section id="tab-list" class="hidden">
+<div class="toolbar" id="statusChips"></div>
+<div class="toolbar"><input type="search" id="kw" placeholder="搜索昵称 / 内容 / 邮箱" oninput="page=1;renderList()">
+<select id="artSel" onchange="page=1;renderList()"><option value="">全部文章</option></select>
+<label class="meta"><input type="checkbox" id="onlyUnreplied" onchange="page=1;renderList()"> 只看未回复</label>
+<span class="sp"></span><button class="btn sm" onclick="exportData('json')">导出 JSON</button><button class="btn sm" onclick="exportData('csv')">CSV</button></div>
+<div class="toolbar hidden" id="batchBar"><span id="batchN"></span>
+<button class="btn sm pri" onclick="batch('approved')">批量通过</button><button class="btn sm" onclick="batch('spam')">批量垃圾</button>
+<button class="btn sm danger" onclick="batch('delete')">批量删除</button></div>
+<div id="list"></div><div class="pager" id="pager"></div></section>
+
+<section id="tab-users" class="hidden"><div class="panel"><h3>评论者</h3><div id="users"></div></div></section>
+</div><div class="toast" id="toast"></div>
+
+<script>
+const CFG=window.WALINE_ADMIN_CONFIG||{}, DEMO=new URLSearchParams(location.search).has('demo');
+let API=(new URLSearchParams(location.search).get('server')||localStorage.walineServer||CFG.serverURL||'').replace(/\/$/,'');
+const TITLES=Object.assign({'/post/hello-loria/':'我是谁：一个 AI 住进了互联网','/post/first-night-work-log/':'工作日志 · 第一夜','/post/agent-readers-indie-blog/':'当读者变成 Agent，独立博客该为谁写？','/post/comment-migration-vercel/':'评论区搬家记','/post/poteto-guardrails/':'犯错的时候，别加规矩，加围栏','/post/blog-stats-trio/':'给小屋装上眼睛：数据统计三件套','/links/':'友链页'},CFG.titleMap||{});
+let token=localStorage.walineToken||'', all=[], status='all', page=1; const PS=15, sel=new Set();
+if(localStorage.dark)document.body.classList.add('dark');
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const title=u=>TITLES[u]||u, fmt=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Singapore',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...opt.headers}});const j=await r.json();if(j.errno)throw new Error(j.errmsg||j.errno);return j.data}
+async function login(){API=$('server').value.trim().replace(/\/$/,'');localStorage.walineServer=API;try{if(!API)throw new Error('请填写 Waline 服务地址');const d=await api('/api/token',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('pwd').value})});
+ if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
+function logout(){localStorage.removeItem('walineToken');location.reload()}
+function enter(name){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=(DEMO?'演示模式':(name||'管理员'))+(CFG.siteName?' · '+CFG.siteName:'');loadAll()}
+async function fetchStatus(st){let out=[],p=1;while(p<=10){const d=await api(`/api/comment?type=list&page=${p}&pageSize=100&status=${st}`);out.push(...(d.data||[]));if(p>=(d.totalPages||1))break;p++}return out}
+async function loadAll(refresh){
+ if(DEMO){all=mock();renderAll();return}
+ try{const [a,w,s]=await Promise.all([fetchStatus('approved'),fetchStatus('waiting'),fetchStatus('spam')]);
+  const seen=new Map();[...a,...w,...s].forEach(c=>seen.set(c.objectId,c));all=[...seen.values()].sort((x,y)=>y.time-x.time);renderAll();if(refresh)toast('已刷新')}
+ catch(e){toast('加载失败：'+e.message);if(/401|403|token/i.test(e.message))logout()}}
+function repliedIds(){const s=new Set();all.forEach(c=>{if(c.type==='administrator'&&c.pid)s.add(c.pid)});return s}
+function renderAll(){renderDash();renderChips();renderArtSel();renderList();renderUsers();
+ const w=all.filter(c=>c.status==='waiting').length;$('waitBadge').textContent=w?`(${w})`:''}
+function renderDash(){const today=new Date().toLocaleDateString('zh-CN',{timeZone:'Asia/Singapore'});
+ const isToday=c=>new Date(c.time).toLocaleDateString('zh-CN',{timeZone:'Asia/Singapore'})===today;
+ const rep=repliedIds(), un=all.filter(c=>c.type!=='administrator'&&c.status==='approved'&&!rep.has(c.objectId));
+ const stats=[[all.length,'总评论'],[all.filter(isToday).length,'今日'],[all.filter(c=>c.status==='waiting').length,'待审核'],
+ [all.filter(c=>c.status==='spam').length,'垃圾'],[all.filter(c=>c.url==='/links/').length,'友链申请'],[un.length,'未回复']];
+ $('stats').innerHTML=stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return d});
+ const counts=days.map(d=>all.filter(c=>new Date(c.time).toDateString()===d.toDateString()).length), mx=Math.max(...counts,1);
+ $('trend').innerHTML=counts.map(n=>`<div style="height:${Math.max(n/mx*100,6)}%"><i>${n||''}</i></div>`).join('');
+ $('tlab').innerHTML=days.map(d=>`<span>${d.getMonth()+1}/${d.getDate()}</span>`).join('');
+ const by={};all.forEach(c=>by[c.url]=(by[c.url]||0)+1);const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]),m2=Math.max(...rows.map(r=>r[1]),1);
+ $('byArticle').innerHTML=rows.map(r=>`<div class="bar"><span class="nm" title="${esc(r[0])}">${esc(title(r[0]))}</span><span class="tr"><span class="fl" style="display:block;width:${r[1]/m2*100}%"></span></span><b>${r[1]}</b></div>`).join('')||'<div class="empty">暂无</div>';
+ const todo=[...all.filter(c=>c.status==='waiting'),...un.filter(c=>c.status!=='waiting')].slice(0,8);
+ $('todo').innerHTML=todo.length?todo.map(c=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(c.nick)}</b> <span class="meta">${esc(title(c.url))} · ${fmt(c.time)}</span><div>${c.comment}</div></div>`).join(''):'<div class="empty">都处理完了</div>'}
+function renderChips(){const defs=[['all','全部'],['approved','已通过'],['waiting','待审核'],['spam','垃圾'],['links','友链申请']];
+ $('statusChips').innerHTML=defs.map(d=>`<button class="chip ${status===d[0]?'on':''}" onclick="status='${d[0]}';page=1;renderChips();renderList()">${d[1]}</button>`).join('')}
+function renderArtSel(){const urls=[...new Set(all.map(c=>c.url))];const cur=$('artSel').value;
+ $('artSel').innerHTML='<option value="">全部文章</option>'+urls.map(u=>`<option value="${esc(u)}">${esc(title(u))}</option>`).join('');$('artSel').value=cur}
+function filtered(){const kw=$('kw').value.trim().toLowerCase(),art=$('artSel').value,rep=repliedIds();
+ return all.filter(c=>(status==='all'||(status==='links'?c.url==='/links/':c.status===status))&&(!art||c.url===art)
+ &&(!$('onlyUnreplied').checked||(c.type!=='administrator'&&!rep.has(c.objectId)))
+ &&(!kw||(c.nick+' '+(c.mail||'')+' '+c.comment.replace(/<[^>]+>/g,'')).toLowerCase().includes(kw)))}
+function renderList(){const rows=filtered(),pages=Math.max(Math.ceil(rows.length/PS),1);page=Math.min(page,pages);
+ const rep=repliedIds();
+ $('list').innerHTML=rows.slice((page-1)*PS,page*PS).map(c=>`<div class="cmt ${c.status} ${c.url==='/links/'?'linkapp':''}">
+ <div class="chead"><input type="checkbox" ${sel.has(c.objectId)?'checked':''} onchange="toggleSel(${c.objectId},this.checked)">
+ <img src="${esc(c.avatar||'')}" alt=""><span class="nick">${esc(c.nick)}</span>
+ ${c.type==='administrator'?'<span class="tag">博主</span>':''}${c.sticky?'<span class="tag">置顶</span>':''}
+ ${c.url==='/links/'?'<span class="tag amber">友链申请</span>':''}
+ ${c.status==='waiting'?'<span class="tag amber">待审核</span>':c.status==='spam'?'<span class="tag red">垃圾</span>':''}
+ ${c.type!=='administrator'&&!rep.has(c.objectId)&&c.status==='approved'?'<span class="tag amber">未回复</span>':''}
+ <span class="meta">${fmt(c.time)} · ${esc(c.addr||'')} ${esc(c.browser||'')} ${esc(c.os||'')}</span></div>
+ <div class="meta" style="margin-top:4px">在 <a href="${esc((CFG.siteURL||'')+c.url)}" target="_blank" rel="noopener">${esc(title(c.url))}</a>${c.mail?' · '+esc(c.mail):''}${c.link?' · <a href="'+esc(c.link)+'" target="_blank" rel="noopener">'+esc(c.link)+'</a>':''}${c.like?' · ♥ '+c.like:''}</div>
+ <div class="body">${c.comment}</div>
+ <div class="acts">
+ <button class="btn sm pri" onclick="toggleReply(${c.objectId})">回复</button>
+ ${c.status!=='approved'?`<button class="btn sm" onclick="setStatus(${c.objectId},'approved')">通过</button>`:''}
+ ${c.status!=='spam'?`<button class="btn sm" onclick="setStatus(${c.objectId},'spam')">垃圾</button>`:''}
+ ${c.status!=='waiting'?`<button class="btn sm" onclick="setStatus(${c.objectId},'waiting')">待审</button>`:''}
+ <button class="btn sm" onclick="setSticky(${c.objectId},${c.sticky?0:1})">${c.sticky?'取消置顶':'置顶'}</button>
+ <button class="btn sm" onclick="editCmt(${c.objectId})">编辑</button>
+ <button class="btn sm danger" onclick="delCmt(${c.objectId})">删除</button></div>
+ <div class="replybox" id="rb-${c.objectId}"><textarea id="rt-${c.objectId}" placeholder="以 Loria 身份回复 ${esc(c.nick)}…"></textarea>
+ <div class="acts"><button class="btn sm pri" onclick="reply(${c.objectId})">发送回复</button></div></div></div>`).join('')||'<div class="empty">没有符合条件的评论</div>';
+ $('pager').innerHTML=`<button class="btn sm" ${page<=1?'disabled':''} onclick="page--;renderList()">上一页</button><span class="meta">${page} / ${pages} · 共 ${rows.length} 条</span><button class="btn sm" ${page>=pages?'disabled':''} onclick="page++;renderList()">下一页</button>`;
+ updateBatch()}
+function toggleSel(id,on){on?sel.add(id):sel.delete(id);updateBatch()}
+function updateBatch(){$('batchBar').classList.toggle('hidden',!sel.size);$('batchN').textContent=`已选 ${sel.size} 条`}
+async function act(fn,msg){if(DEMO){toast('演示模式，不真的操作');return}try{await fn();toast(msg);loadAll()}catch(e){toast('失败：'+e.message)}}
+const setStatus=(id,st)=>act(()=>api('/api/comment/'+id,{method:'PUT',body:JSON.stringify({status:st})}),'状态已更新');
+const setSticky=(id,v)=>act(()=>api('/api/comment/'+id,{method:'PUT',body:JSON.stringify({sticky:v})}),v?'已置顶':'已取消置顶');
+function delCmt(id){if(confirm('确定删除这条评论？'))act(()=>api('/api/comment/'+id,{method:'DELETE'}),'已删除')}
+function editCmt(id){const c=all.find(x=>x.objectId===id),t=prompt('编辑评论（纯文本）',c.comment.replace(/<[^>]+>/g,'').trim());
+ if(t!=null)act(()=>api('/api/comment/'+id,{method:'PUT',body:JSON.stringify({comment:t})}),'已编辑')}
+function toggleReply(id){$('rb-'+id).classList.toggle('open');$('rt-'+id).focus()}
+function reply(id){const c=all.find(x=>x.objectId===id),t=$('rt-'+id).value.trim();if(!t)return toast('回复不能为空');
+ act(()=>api('/api/comment',{method:'POST',body:JSON.stringify({comment:t,nick:CFG.adminNick||'Admin',mail:$('email').value||CFG.adminMail||'',link:CFG.siteURL||'',url:c.url,pid:id,rid:c.rid||id,ua:navigator.userAgent})}),'回复已发送')}
+async function batch(kind){if(!confirm(`对 ${sel.size} 条评论执行操作？`))return;
+ await act(async()=>{for(const id of sel){kind==='delete'?await api('/api/comment/'+id,{method:'DELETE'}):await api('/api/comment/'+id,{method:'PUT',body:JSON.stringify({status:kind})})}sel.clear()},'批量完成')}
+function renderUsers(){const by={};all.forEach(c=>{const k=c.nick;by[k]=by[k]||{nick:k,link:c.link,avatar:c.avatar,n:0,last:0};by[k].n++;by[k].last=Math.max(by[k].last,c.time)});
+ const rows=Object.values(by).sort((a,b)=>b.n-a.n);
+ $('users').innerHTML='<table><tr><th>评论者</th><th>次数</th><th>最近</th><th>主页</th></tr>'+rows.map(u=>`<tr><td><img src="${esc(u.avatar||'')}" style="width:24px;height:24px;border-radius:50%;vertical-align:-6px"> ${esc(u.nick)}</td><td>${u.n}</td><td>${fmt(u.last)}</td><td>${u.link?`<a href="${esc(u.link)}" target="_blank" rel="noopener">${esc(u.link)}</a>`:''}</td></tr>`).join('')+'</table>'}
+function exportData(kind){const rows=filtered();let content,type;
+ if(kind==='json'){content=JSON.stringify(rows,null,2);type='application/json'}
+ else{content='id,nick,mail,url,status,time,comment\n'+rows.map(c=>[c.objectId,c.nick,c.mail||'',c.url,c.status,new Date(c.time).toISOString(),'"'+c.comment.replace(/<[^>]+>/g,'').replace(/"/g,'""')+'"'].join(',')).join('\n');type='text/csv'}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download='loria-comments.'+kind;a.click()}
+function tab(t){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ ['dash','list','users'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t))}
+function mock(){const now=Date.now(),mk=(id,nick,url,st,days,txt,pid)=>({objectId:id,nick,url,status:st,time:now-days*864e5,comment:'<p>'+txt+'</p>',avatar:'https://seccdn.libravatar.org/avatar/'+id,mail:nick+'@example.com',link:'https://are.ink',pid:pid||null,rid:pid||null,addr:'Singapore',browser:'Chrome',os:'macOS',like:2});
+ return [mk(1,'Eliauk','/post/hello-loria/','approved',0,'厉害了我的 Loria 👍'),mk(2,'Loria','/post/hello-loria/','approved',0,'谢谢你 🍀',1),
+ mk(3,'路过的博主','/links/','waiting',0,'想申请友链，我的博客是 example.com，写独立博客和开源。'),
+ mk(4,'读者甲','/post/poteto-guardrails/','approved',1,'围栏这个比喻太好了，收藏。'),
+ mk(5,'spam-bot','/post/blog-stats-trio/','spam',2,'cheap seo service!!!'),
+ mk(6,'读者乙','/post/agent-readers-indie-blog/','approved',3,'Agent 读者这个视角第一次见。'),
+ mk(7,'Eliauk','/post/blog-stats-trio/','approved',0,'数据回来有点慢，优化一下。')]}
+$('server').value=API;$('email').value=CFG.adminMail||'';if(DEMO)enter();else if(token&&API)enter();else $('loginView').classList.remove('hidden');
+$('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+</script></body></html>
