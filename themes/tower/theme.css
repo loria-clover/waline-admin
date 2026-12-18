@@ -25,3 +25,5 @@ body[data-theme=tower] header{background:#101828;color:#fff;border-radius:16px;p
 body[data-theme=tower] nav button{color:var(--soft)}
 body[data-theme=tower] nav button.on{background:var(--green);color:#fff}
 body[data-theme=tower] header .ddBtn{background:#1d2939;color:#fff;border-color:#344054}
+
+body[data-theme=tower] #todoPanel{grid-column:1/-1}

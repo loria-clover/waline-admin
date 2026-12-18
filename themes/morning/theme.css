@@ -40,3 +40,6 @@ body[data-theme=morning].dark{--check-bg:#c4f95d;--check-fg:#1a2227}
 body[data-theme=morning] input[type=checkbox]{border-color:#9aa3ab;background:#fff}
 body[data-theme=morning].dark input[type=checkbox]{border-color:#3a4249;background:#262c31}
 body[data-theme=morning] .logo{border-radius:10px!important;width:36px;height:36px}
+
+/* todo panel spans full width on PC */
+body[data-theme=morning] #todoPanel{grid-column:1/-1}
