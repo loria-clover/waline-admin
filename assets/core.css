@@ -271,3 +271,26 @@ input[type=checkbox]:checked::after{content:"✓";width:auto;height:auto;backgro
 #ptr.spin{transform:translate(-50%,14px)!important}
 #ptr.spin svg{animation:spin .7s linear infinite}
 body{overscroll-behavior-y:contain}
+
+/* ===== v10: settings page — tidy grid, equal-height top row, full-width prefs ===== */
+.setGrid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"profile password" "prefs prefs";gap:16px;align-items:stretch}
+.setGrid>.panel{margin:0!important;display:flex;flex-direction:column;min-width:0}
+.setProfile{grid-area:profile}
+.setPassword{grid-area:password}
+.setPrefs{grid-area:prefs}
+.setGrid .field:last-of-type{margin-bottom:0}
+.setActions{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.setActions .hint{margin-top:0}
+.prefGrid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.prefGrid .field{margin-bottom:14px}
+.prefGrid .field:nth-last-child(-n+2){margin-bottom:0}
+.setPrefs .field .btn{width:100%}
+@media(max-width:820px){
+ .setGrid{grid-template-columns:1fr;grid-template-areas:"profile" "password" "prefs";gap:14px}
+ .prefGrid{grid-template-columns:1fr}
+ .prefGrid .field{margin-bottom:14px}
+ .prefGrid .field:last-child{margin-bottom:0}
+}
+.setNote{margin-top:18px;padding:14px 16px;border-radius:var(--radius-sm);background:var(--green2);color:var(--soft);font-size:13.5px;line-height:1.65}
+.prefGrid .dd{width:100%}
+.prefGrid .ddBtn{width:100%;max-width:none}

@@ -51,26 +51,25 @@
 
 <section id="tab-users" class="hidden"><div class="panel"><h3>评论者</h3><div id="users"></div></div></section>
 <section id="tab-settings" class="hidden"><div class="setGrid">
-<div class="panel"><h3>个人资料</h3>
+<div class="panel setProfile"><h3>个人资料</h3>
 <div class="setAvatar"><span class="ph" id="setAvatarPh">L</span><img id="setAvatarImg" class="hidden" alt="头像"><div><b id="setNameView">管理员</b><div class="meta" id="setMailView"></div><div class="hint">头像填图片 URL，留空用昵称首字</div></div></div>
 <div class="field"><label>头像 URL</label><input id="setAvatar" type="url" placeholder="https://…/avatar.png" oninput="previewAvatar()"></div>
 <div class="field"><label>昵称</label><input id="setNick" type="text"></div>
 <div class="field"><label>邮箱</label><input id="setMail" type="email"></div>
 <div class="field"><label>主页</label><input id="setUrl" type="url" placeholder="https://your-blog.example.com"></div>
-<button class="btn pri" onclick="saveProfile()">保存资料</button></div>
-<div>
-<div class="panel" style="margin-bottom:16px"><h3>修改密码</h3>
+<div class="setActions"><button class="btn pri" onclick="saveProfile()">保存资料</button></div></div>
+<div class="panel setPassword"><h3>修改密码</h3>
 <div class="field"><label>当前密码</label><input id="pwdOld" type="password" autocomplete="current-password"></div>
 <div class="field"><label>新密码</label><input id="pwdNew" type="password" autocomplete="new-password"></div>
 <div class="field"><label>确认新密码</label><input id="pwdNew2" type="password" autocomplete="new-password"></div>
-<button class="btn pri" onclick="changePassword()">修改密码</button><div class="hint">改完后下次登录用新密码；当前会话不受影响</div></div>
-<div class="panel"><h3>偏好与服务</h3>
+<div class="setNote">建议使用独立的强密码，不要与邮箱或其他后台共用。修改后，其他设备上的登录会失效，需要用新密码重新登录。</div><div class="setActions"><button class="btn pri" onclick="changePassword()">修改密码</button><span class="hint">改完后下次登录用新密码；当前会话不受影响</span></div></div>
+<div class="panel setPrefs"><h3>偏好与服务</h3><div class="prefGrid">
 <div class="field"><label>默认主题</label><div class="dd" id="setThemeDD"><button class="ddBtn" onclick="toggleDD(event,'setThemeDD')"><span id="setThemeDDLabel">晨台</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddMenu" id="setThemeDDMenu"></div></div></div>
 <div class="field"><label>外观</label><button class="btn" onclick="toggleDark()"><span id="darkLabel2">切换深色模式</span></button></div>
 <div class="field"><label>站点名称</label><input id="setSiteName" type="text" placeholder="如：Loria 的小屋"></div>
 <div class="field"><label>Waline 服务地址 serverURL</label><input id="setServer" type="url"></div>
-<button class="btn" onclick="saveSiteName()">保存站点名称</button> <button class="btn" onclick="saveServer()">保存服务地址</button><div class="hint">保存后退出登录，用新服务重新登录</div></div>
-</div></div></section>
+</div><div class="setActions"><button class="btn" onclick="saveSiteName()">保存站点名称</button><button class="btn" onclick="saveServer()">保存服务地址</button><span class="hint">保存服务地址后退出登录，用新服务重新登录</span></div></div>
+</div></section>
 </div><div class="toast" id="toast"></div><div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>下拉刷新</span></div>
 
 <script src="assets/app.js"></script></body></html>
