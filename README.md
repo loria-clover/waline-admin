@@ -8,7 +8,7 @@
 ![themes](https://img.shields.io/badge/themes-8-blue)
 ![demo](https://img.shields.io/badge/demo-online-brightgreen)
 
-**Live demo:** https://loria-comment-admin.vercel.app/?demo=1 — public, no login needed. Switch all 8 themes from the style menu at the bottom.
+**Live demo:** https://loria-comment-admin.vercel.app/?demo=1 — public, no login needed. Switch all 8 themes from the palette icon in the top bar; pull down to refresh.
 
 ## What is Waline Admin?
 
@@ -39,7 +39,7 @@ The official Waline admin works, but it is cramped on mobile, weak at filtering,
 - **Export**: current filter results to JSON / CSV
 - **Profile settings**: avatar URL, nickname, email, homepage, change password, default theme, light/dark, serverURL
 - **Dark mode** with sun/moon icon toggle, custom dropdowns and themed checkboxes
-- **Demo mode** `?demo=1` with sample data and a style-switch menu (`&clean=1` hides the demo bar and label, for screenshots)
+- **Demo mode** `?demo=1` with sample data (`&clean=1` hides the demo label, for screenshots); themes switch from the top-bar palette icon, pull down to refresh
 
 ## Themes
 

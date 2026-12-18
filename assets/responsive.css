@@ -42,7 +42,6 @@
  body[data-theme=branch] .stat{padding-right:16px;margin-right:16px}
  body[data-theme=branch] .acts{opacity:1}
 }
-@media(max-width:640px){#demoBar{bottom:12px;padding:8px 10px;border-radius:22px;width:calc(100vw - 20px)}#demoBar button{padding:6px 11px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:820px){
  body[data-theme=morning] header,body[data-theme=tower] header{flex-direction:row;align-items:center}
@@ -93,3 +92,5 @@
 }
 @media(max-width:720px){.filterBar .dd{flex:0 1 118px;min-width:104px}.filterBar .ddBtn{width:100%}}
 @media(max-width:640px){.logo{width:34px;height:34px}.logo svg{width:18px;height:18px}}
+
+@media(max-width:640px){header #themeDD{display:block}}

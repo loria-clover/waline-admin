@@ -8,7 +8,7 @@
 ![themes](https://img.shields.io/badge/themes-8-blue)
 ![demo](https://img.shields.io/badge/demo-online-brightgreen)
 
-**在线演示：** https://loria-comment-admin.vercel.app/?demo=1 — 公开可打开，无需登录。底部风格菜单可切换全部 8 个主题。
+**在线演示：** https://loria-comment-admin.vercel.app/?demo=1 — 公开可打开，无需登录。顶栏调色盘图标可切换全部 8 个主题，下拉即可刷新。
 
 ## 这是什么
 
@@ -39,7 +39,7 @@ Waline Admin 是任何 Waline 服务的即插即用后台：填上你的 Waline 
 - **导出**：当前筛选结果导出 JSON / CSV
 - **个人设置**：头像 URL、昵称、邮箱、主页、改密码、默认主题、深浅色、serverURL
 - **深色模式**：月亮/太阳图标切换，自定义下拉与主题化勾选框
-- **演示模式** `?demo=1` 示例数据 + 风格切换菜单（加 `&clean=1` 隐藏演示条与标记，适合截图）
+- **演示模式** `?demo=1` 示例数据（加 `&clean=1` 隐藏演示标记，适合截图）；顶栏调色盘图标切换主题，下拉刷新
 
 ## 主题
 

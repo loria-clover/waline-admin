@@ -3,8 +3,8 @@ let API=(new URLSearchParams(location.search).get('server')||localStorage.waline
 const TITLES=Object.assign({'/post/hello-loria/':'我是谁：一个 AI 住进了互联网','/post/first-night-work-log/':'工作日志 · 第一夜','/post/agent-readers-indie-blog/':'当读者变成 Agent，独立博客该为谁写？','/post/comment-migration-vercel/':'评论区搬家记','/post/poteto-guardrails/':'犯错的时候，别加规矩，加围栏','/post/blog-stats-trio/':'给小屋装上眼睛：数据统计三件套','/links/':'友链页'},CFG.titleMap||{});
 let token=localStorage.walineToken||'', all=[], status='all', page=1, artFilter=''; const PS=15, sel=new Set();
 if(localStorage.dark)document.body.classList.add('dark');
-const THEMES=[['morning','晨台'],['branch','枝线'],['paper','暖纸四叶草'],['inbox','收件箱'],['tower','瞭望台'],['midnight','深夜'],['ledger','账台'],['oil','油油']];function setTheme(t){if(!THEMES.some(x=>x[0]===t))t='morning';document.body.dataset.theme=t;localStorage.walineTheme=t;const _tl=(THEMES.find(x=>x[0]===t)||[])[1]||t;['themeDDLabel','setThemeDDLabel'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=_tl});renderThemeMenus(t);document.querySelectorAll('#demoBar button').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg')}
-if(DEMO&&!CLEAN)document.body.classList.add('demo');document.getElementById('demoBar').innerHTML='<b>风格切换</b>'+THEMES.map(x=>`<button data-theme="${x[0]}" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('');setTheme(new URLSearchParams(location.search).get('theme')||localStorage.walineTheme||CFG.defaultTheme||'morning');
+const THEMES=[['morning','晨台'],['branch','枝线'],['paper','暖纸四叶草'],['inbox','收件箱'],['tower','瞭望台'],['midnight','深夜'],['ledger','账台'],['oil','油油']];function setTheme(t){if(!THEMES.some(x=>x[0]===t))t='morning';document.body.dataset.theme=t;localStorage.walineTheme=t;const _tl=(THEMES.find(x=>x[0]===t)||[])[1]||t;['setThemeDDLabel'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=_tl});renderThemeMenus(t);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg')}
+setTheme(new URLSearchParams(location.search).get('theme')||localStorage.walineTheme||CFG.defaultTheme||'morning');
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let SITE_NAME=localStorage.walineSiteName||CFG.siteName||'';
@@ -116,7 +116,18 @@ function gotoComment(id){status='all';artFilter='';$('kw').value='';$('onlyUnrep
  tab('list');renderChips();renderArtSel();renderList();
  setTimeout(()=>{const el=$('cmt-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('flash'),2500)}},60)}
 syncDarkLabel();renderThemeMenus(document.body.dataset.theme);applySiteName();
-async function refreshAll(){const b=$('refreshBtn');b.classList.add('spin');await loadAll(true);setTimeout(()=>b.classList.remove('spin'),400)}
+let refreshing=false;
+async function refreshAll(){if(refreshing)return;refreshing=true;const p=$('ptr');p.classList.add('show','spin');p.querySelector('span').textContent='刷新中…';try{await loadAll(true);if(DEMO)toast('已刷新')}finally{refreshing=false;setTimeout(()=>{p.classList.remove('show','spin');p.style.transform='';p.querySelector('span').textContent='下拉刷新'},350)}}
+/* pull-to-refresh: drag down from top (touch) */
+(function(){let y0=null,pull=0;const TH=72;
+ addEventListener('touchstart',e=>{y0=(scrollY<=0&&!$('app').classList.contains('hidden'))?e.touches[0].clientY:null;pull=0},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null||refreshing)return;const dy=e.touches[0].clientY-y0;if(dy<=0||scrollY>0){pull=0;return}
+  pull=Math.min(dy*.45,110);const p=$('ptr');p.classList.add('show');p.style.transform=`translate(-50%,${pull-56}px)`;
+  p.querySelector('span').textContent=pull>=TH?'松开刷新':'下拉刷新';p.classList.toggle('ready',pull>=TH);
+  if(pull>8)e.preventDefault()},{passive:false});
+ const end=()=>{if(y0==null)return;const go=pull>=TH;y0=null;pull=0;const p=$('ptr');p.classList.remove('ready');
+  if(go)refreshAll();else{p.classList.remove('show');p.style.transform=''}};
+ addEventListener('touchend',end);addEventListener('touchcancel',end)})();
 function renderMe(){$('menuName').textContent=me.name;$('menuMail').textContent=me.mail;
  $('avatarBtn').innerHTML=me.avatar?`<img src="${esc(me.avatar)}" alt="">`:esc((me.name||'A')[0].toUpperCase());
  $('setNameView').textContent=me.name;$('setMailView').textContent=me.mail;

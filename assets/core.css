@@ -119,12 +119,6 @@ body[data-theme=tower]{--bg:#eef1f6;--card:#fff;--ink:#141a26;--soft:#667085;--l
 body[data-theme=morning]{--bg:#f3f4f4;--card:#fafafa;--ink:#1a2227;--soft:#767e86;--line:#ebecee;--green:#0e9b51;--green2:#edf8e7;--amber:#b45309;--amberbg:#fdf0d5;--red:#c2262f;--redbg:#fbe3e4;--lime:#c4f95d;--shadow:0 1px 2px rgba(20,30,38,.035),0 10px 24px -18px rgba(20,30,38,.16);--radius:16px;--radius-sm:10px}
 /* 枝线: oil-git inspired — near-white, serif display, sage, mono meta, hairlines, diff-like rows */
 body[data-theme=branch]{--bg:#fcfcfb;--card:#ffffff;--ink:#242629;--soft:#65686c;--line:#dedfdd;--green:#2c6654;--green2:#e8ede9;--amber:#9a6a1f;--amberbg:#f5ecd7;--red:#b04a3a;--redbg:#f9e6e0;--shadow:none;--radius:12px;--radius-sm:8px;--font:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
-/* demo style switcher */
-#demoBar{display:none}
-body.demo #demoBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;background:rgba(20,24,30,.92);backdrop-filter:blur(10px);color:#fff;padding:10px 14px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.28);max-width:94vw;justify-content:center}
-#demoBar b{font-size:13px;letter-spacing:.08em;margin-right:2px}
-#demoBar button{border:1px solid rgba(255,255,255,.28);background:transparent;color:#e8ecf2;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
-#demoBar button.on{background:#c4f95d;color:#1a2227;border-color:#c4f95d;font-weight:700}
 /* ===== v4 topbar: icon buttons + avatar menu + settings ===== */
 header{flex-wrap:nowrap}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
@@ -264,3 +258,16 @@ input[type=checkbox]:checked::after{content:"✓";width:auto;height:auto;backgro
 .logo{border-radius:11px!important}
 .logo svg{width:20px;height:20px;display:block}
 #loginLogo svg{width:24px;height:24px}
+
+/* ===== v9: theme icon dropdown in topbar + pull-to-refresh ===== */
+#themeDD .ddMenu{min-width:168px}
+#ptr{position:fixed;top:0;left:50%;transform:translate(-50%,-56px);z-index:90;display:flex;align-items:center;gap:8px;
+ padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--soft);
+ font-size:13.5px;box-shadow:0 10px 28px rgba(0,0,0,.16);opacity:0;pointer-events:none;transition:opacity .18s}
+#ptr.show{opacity:1}
+#ptr svg{width:16px;height:16px;transition:transform .2s}
+#ptr.ready{color:var(--green);border-color:var(--green)}
+#ptr.ready svg{transform:rotate(180deg)}
+#ptr.spin{transform:translate(-50%,14px)!important}
+#ptr.spin svg{animation:spin .7s linear infinite}
+body{overscroll-behavior-y:contain}

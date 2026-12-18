@@ -22,8 +22,8 @@
 
 <div id="app" class="wrap hidden">
 <header><div class="brand"><span class="logo" id="siteLogo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div style="min-width:0"><div class="ttl" id="siteTitle">评论后台</div><div class="sub" id="who"></div></div></div>
-<div class="topctl"><div class="dd right" id="themeDD"><button class="ddBtn" onclick="toggleDD(event,'themeDD')" aria-haspopup="listbox"><span id="themeDDLabel">晨台</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddMenu" id="themeDDMenu"></div></div><button class="iconBtn" id="darkBtn" onclick="toggleDark()" title="深浅色" aria-label="深浅色切换"></button>
-<button class="iconBtn" id="refreshBtn" onclick="refreshAll()" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+<div class="topctl"><button class="iconBtn" id="darkBtn" onclick="toggleDark()" title="深浅色" aria-label="深浅色切换"></button>
+<div class="dd right" id="themeDD"><button class="iconBtn" id="themeBtn" onclick="toggleDD(event,'themeDD')" title="风格切换" aria-label="风格切换" aria-haspopup="listbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.35" fill="currentColor" stroke="none"/><path d="M12 21a2.5 2.5 0 0 1 2.5-2.5H17a4 4 0 0 0 4-4"/></svg></button><div class="ddMenu" id="themeDDMenu" role="listbox" aria-label="选择风格"></div></div>
 <div class="avatarWrap"><button class="avatarBtn" id="avatarBtn" onclick="toggleMenu(event)" aria-haspopup="menu" aria-label="账号菜单">L</button>
 <div class="menu" id="avatarMenu" role="menu"><div class="mhead"><b id="menuName">管理员</b><span id="menuMail"></span></div>
 <button onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>个人设置</button>
@@ -71,6 +71,6 @@
 <div class="field"><label>Waline 服务地址 serverURL</label><input id="setServer" type="url"></div>
 <button class="btn" onclick="saveSiteName()">保存站点名称</button> <button class="btn" onclick="saveServer()">保存服务地址</button><div class="hint">保存后退出登录，用新服务重新登录</div></div>
 </div></div></section>
-</div><div class="toast" id="toast"></div><div id="demoBar"><b>风格</b></div>
+</div><div class="toast" id="toast"></div><div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>下拉刷新</span></div>
 
 <script src="assets/app.js"></script></body></html>
