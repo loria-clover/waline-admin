@@ -30,12 +30,12 @@ function sessionExpired(){localStorage.removeItem('walineToken');token='';sessio
    只回传给配置的站点 origin（siteURL / openerOrigins），防任意站点开窗套 token。 */
 let _notifiedToken='';
 function notifyOpener(user){
- if(DEMO)return;
+ if(DEMO)return false;
  const qs=new URLSearchParams(location.search);
  const origin=qs.get('opener');
- if(!origin)return;
+ if(!origin)return false;
  const allow=[CFG.siteURL,...(CFG.openerOrigins||[])].map(u=>{try{return new URL(u).origin}catch(e){return ''}});
- if(!allow.includes(origin))return;
+ if(!allow.includes(origin))return false;
  /* PWA standalone 里 window.open 没有 opener，postMessage 失效：
     带 return 地址时登录后跳回博客页，状态放 fragment，博客读入后清掉 */
  if(!window.opener){
@@ -44,16 +44,27 @@ function notifyOpener(user){
   if(ret&&allow.includes(retOrigin)){
    const payload=(user&&user.token)?btoa(unescape(encodeURIComponent(JSON.stringify(user)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):'';
    location.href=ret.split('#')[0]+'#walineUser='+payload;
+   return true;
   }
-  return;
+  return false;
  }
- if(user&&user.token&&_notifiedToken===user.token)return;
+ if(user&&user.token&&_notifiedToken===user.token)return true;
  _notifiedToken=(user&&user.token)||'';
  try{window.opener.postMessage({type:'userInfo',data:user||{}},origin)}catch(e){}
- if(user&&user.token)toast('已同步登录状态到博客评论区');
+ if(user&&user.token){
+  /* 从评论区点「登录」进来：同步完就回评论区，不留在后台；
+     点「管理后台」进来的链接不带 opener 参数，不会走到这里。 */
+  toast('登录成功，正在回到评论区');
+  const ret=qs.get('return');let retOrigin='';try{retOrigin=new URL(ret).origin}catch(e){}
+  setTimeout(()=>{try{window.opener&&window.opener.focus()}catch(e){}
+   window.close();
+   setTimeout(()=>{if(ret&&allow.includes(retOrigin))location.href=ret.split('#')[0]+'#waline'},400)},500);
+  return true;
+ }
+ return false;
 }
 async function login(){API=$('server').value.trim().replace(/\/$/,'');localStorage.walineServer=API;try{if(!API)throw new Error('请填写 Waline 服务地址');const d=await api('/api/token',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('pwd').value})});
- if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;localStorage.walineUserInfo=JSON.stringify(d);notifyOpener(d);enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
+ if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;localStorage.walineUserInfo=JSON.stringify(d);if(!notifyOpener(d))enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
 function logout(){notifyOpener({});localStorage.removeItem('walineToken');localStorage.removeItem('walineUserInfo');location.reload()}
 function enter(name){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');applySiteName();enterSub();loadAll();loadMe()}
 async function fetchStatus(st){let out=[],p=1;while(p<=10){const d=await api(`/api/comment?type=list&page=${p}&pageSize=100&status=${st}`);out.push(...(d.data||[]));if(p>=(d.totalPages||1))break;p++}return out}
