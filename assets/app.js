@@ -11,7 +11,6 @@ let SITE_NAME=localStorage.walineSiteName||CFG.siteName||'';
 function applySiteName(){const n=SITE_NAME||'评论后台';document.title=(SITE_NAME?SITE_NAME+' · ':'')+'评论后台';
  ['siteTitle','loginTitle'].forEach(i=>{const e=$(i);if(e)e.textContent=n});
  const inp=$('setSiteName');if(inp)inp.value=SITE_NAME}
-function saveSiteName(){SITE_NAME=$('setSiteName').value.trim();localStorage.walineSiteName=SITE_NAME;applySiteName();enterSub();toast('站点名称已保存')}
 function enterSub(){const w=$('who');if(w)w.textContent=((DEMO&&!CLEAN)?'演示模式':'评论后台')+(SITE_NAME&&document.getElementById('siteTitle').textContent!==SITE_NAME?' · '+SITE_NAME:'')}
 const title=u=>TITLES[u]||u, fmt=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Singapore',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
@@ -151,8 +150,11 @@ async function changePassword(){const o=$('pwdOld').value,n=$('pwdNew').value,n2
  try{await api('/api/token',{method:'POST',body:JSON.stringify({email:me.mail,password:o})});
   await api('/api/user'+(me.id?'/'+me.id:''),{method:'PUT',body:JSON.stringify({password:n})});
   $('pwdOld').value=$('pwdNew').value=$('pwdNew2').value='';toast('密码已修改')}catch(e){toast('改密码失败：'+e.message)}}
-function saveServer(){const v=$('setServer').value.trim().replace(/\/$/,'');if(!v)return toast('服务地址不能为空');
- localStorage.walineServer=v;toast('已保存，退出后重新登录');setTimeout(logout,700)}
+function savePrefs(){const server=$('setServer').value.trim().replace(/\/$/,'');if(!server)return toast('服务地址不能为空');
+ SITE_NAME=$('setSiteName').value.trim();localStorage.walineSiteName=SITE_NAME;applySiteName();enterSub();
+ const serverChanged=server!==API;localStorage.walineServer=server;
+ if(serverChanged&&!DEMO){toast('偏好与服务已保存，正在退出登录');setTimeout(logout,700);return}
+ toast(DEMO?'演示模式：偏好已保存（服务地址未切换）':'偏好与服务已保存')}
 syncDarkLabel();
 if(DEMO&&new URLSearchParams(location.search).get('tab'))setTimeout(()=>tab(new URLSearchParams(location.search).get('tab')),200);
 if(DEMO&&new URLSearchParams(location.search).has('menu'))setTimeout(()=>$('avatarMenu').classList.add('open'),300);
