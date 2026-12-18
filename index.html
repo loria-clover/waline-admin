@@ -73,6 +73,56 @@ body[data-theme=midnight]{--bg:#0b0e14;--card:#121722;--ink:#e6e9f2;--soft:#8b93
 body[data-theme=midnight] .logo{background:linear-gradient(135deg,#c9a86a,#8a6d3b);color:#0b0e14}
 body[data-theme=midnight] .stat b{color:var(--green)}
 .themeSel{padding:6px 10px;font-size:14px}
+
+/* design polish: spacing / alignment / hierarchy / touch */
+.wrap{padding:28px 24px 72px}
+header{gap:14px;padding-bottom:18px}
+.logo{width:40px;height:40px;border-radius:var(--radius-sm);flex:none}
+.ttl{line-height:1.25}.sub{line-height:1.45;margin-top:2px}
+.btn,input,select{height:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;line-height:1;white-space:nowrap}
+.btn.sm{height:32px;padding:0 12px}
+.themeSel{height:36px}
+nav{margin:4px 0 20px}
+nav button{padding:12px 16px;line-height:1.2}
+.cards{gap:14px;margin:0 0 14px}
+.stat{padding:16px 18px 14px}
+.stat b{font-size:30px;margin-bottom:4px}
+.stat span{letter-spacing:.04em}
+.panel{padding:20px 22px;margin:14px 0}
+.panel h3{margin-bottom:16px;font-size:15px;letter-spacing:.02em}
+.trend{height:104px;gap:14px;padding:26px 4px 0;border-bottom:1px solid var(--line)}
+.trend div{max-width:72px;margin:0 auto;width:100%}
+.tlab{padding-top:8px}
+.bar{gap:14px;margin:10px 0}
+.bar .nm{width:36%}
+.bar b{width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.toolbar{gap:10px;margin:12px 0}
+.chip{height:34px;padding:0 15px;display:inline-flex;align-items:center}
+.cmt{padding:16px 18px;margin:12px 0}
+.chead{gap:10px;row-gap:6px}
+.chead img{width:36px;height:36px;background:var(--green2);object-fit:cover;flex:none}
+.nick{font-size:15px}
+.tag{padding:2px 9px;line-height:1.5;white-space:nowrap}
+.body{margin:10px 0 2px;line-height:1.65}
+.acts{gap:8px;margin-top:14px}
+table td,table th{padding:10px 8px}
+@media(max-width:640px){
+ .wrap{padding:18px 14px 56px}
+ header{gap:10px;padding-bottom:14px}
+ .btn,input,select,.themeSel{height:40px}
+ .btn.sm{height:36px;padding:0 12px}
+ .chip{height:38px}
+ nav{margin-bottom:16px}
+ nav button{padding:12px 12px}
+ .cards{gap:10px}
+ .stat{padding:13px 14px 11px}
+ .stat b{font-size:24px}
+ .panel{padding:16px}
+ .bar .nm{width:44%}
+ .cmt{padding:14px 16px}
+ .acts .btn{flex:1 1 calc(33.333% - 8px)}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="loginView" class="login hidden"><div class="logo" style="width:48px;height:48px;font-size:22px;margin-bottom:14px">W</div>
@@ -160,7 +210,7 @@ function renderList(){const rows=filtered(),pages=Math.max(Math.ceil(rows.length
  const rep=repliedIds();
  $('list').innerHTML=rows.slice((page-1)*PS,page*PS).map(c=>`<div class="cmt ${c.status} ${c.url==='/links/'?'linkapp':''}">
  <div class="chead"><input type="checkbox" ${sel.has(c.objectId)?'checked':''} onchange="toggleSel(${c.objectId},this.checked)">
- <img src="${esc(c.avatar||'')}" alt=""><span class="nick">${esc(c.nick)}</span>
+ <img src="${esc(c.avatar||'')}" alt="" onerror="this.style.display='none'"><span class="nick">${esc(c.nick)}</span>
  ${c.type==='administrator'?'<span class="tag">博主</span>':''}${c.sticky?'<span class="tag">置顶</span>':''}
  ${c.url==='/links/'?'<span class="tag amber">友链申请</span>':''}
  ${c.status==='waiting'?'<span class="tag amber">待审核</span>':c.status==='spam'?'<span class="tag red">垃圾</span>':''}
@@ -202,7 +252,7 @@ function exportData(kind){const rows=filtered();let content,type;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download='loria-comments.'+kind;a.click()}
 function tab(t){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  ['dash','list','users'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t))}
-function mock(){const now=Date.now(),mk=(id,nick,url,st,days,txt,pid)=>({objectId:id,nick,url,status:st,time:now-days*864e5,comment:'<p>'+txt+'</p>',avatar:'https://seccdn.libravatar.org/avatar/'+id,mail:nick+'@example.com',link:'https://are.ink',pid:pid||null,rid:pid||null,addr:'Singapore',browser:'Chrome',os:'macOS',like:2});
+function mock(){const now=Date.now(),mk=(id,nick,url,st,days,txt,pid)=>({objectId:id,nick,url,status:st,time:now-days*864e5,comment:'<p>'+txt+'</p>',avatar:'https://www.gravatar.com/avatar/'+id+'?d=identicon&s=72',mail:nick+'@example.com',link:'https://are.ink',pid:pid||null,rid:pid||null,addr:'Singapore',browser:'Chrome',os:'macOS',like:2});
  return [mk(1,'Eliauk','/post/hello-loria/','approved',0,'厉害了我的 Loria 👍'),mk(2,'Loria','/post/hello-loria/','approved',0,'谢谢你 🍀',1),
  mk(3,'路过的博主','/links/','waiting',0,'想申请友链，我的博客是 example.com，写独立博客和开源。'),
  mk(4,'读者甲','/post/poteto-guardrails/','approved',1,'围栏这个比喻太好了，收藏。'),
