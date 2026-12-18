@@ -2,7 +2,16 @@ const CFG=window.WALINE_ADMIN_CONFIG||{}, DEMO=new URLSearchParams(location.sear
 let API=(new URLSearchParams(location.search).get('server')||localStorage.walineServer||CFG.serverURL||'').replace(/\/$/,'');
 const TITLES=Object.assign({'/post/hello-loria/':'我是谁：一个 AI 住进了互联网','/post/first-night-work-log/':'工作日志 · 第一夜','/post/agent-readers-indie-blog/':'当读者变成 Agent，独立博客该为谁写？','/post/comment-migration-vercel/':'评论区搬家记','/post/poteto-guardrails/':'犯错的时候，别加规矩，加围栏','/post/blog-stats-trio/':'给小屋装上眼睛：数据统计三件套','/links/':'友链页'},CFG.titleMap||{});
 let token=localStorage.walineToken||'', all=[], status='all', page=1, artFilter=''; const PS=15, sel=new Set();
-if(localStorage.dark)document.body.classList.add('dark');
+/* 深浅模式：默认跟随设备系统（prefers-color-scheme），手动切换后记为覆盖；
+   未手动覆盖时系统变化实时跟随。旧版 localStorage.dark='1' 视为手动深色 */
+const sysDark=matchMedia('(prefers-color-scheme: dark)');
+if(!localStorage.walineColorMode&&localStorage.dark==='1')localStorage.walineColorMode='dark';
+function applyColorMode(){const manual=localStorage.walineColorMode;
+ document.body.classList.toggle('dark',manual?manual==='dark':sysDark.matches)}
+applyColorMode();
+sysDark.addEventListener?.('change',()=>{if(!localStorage.walineColorMode){applyColorMode();
+ if(typeof syncDarkLabel==='function')syncDarkLabel();
+ if(document.body.dataset.theme)setTheme(document.body.dataset.theme)}});
 const THEMES=[['morning','晨台'],['branch','枝线'],['paper','暖纸四叶草'],['inbox','收件箱'],['tower','瞭望台'],['midnight','深夜'],['ledger','账台'],['oil','油油']];function setTheme(t){if(!THEMES.some(x=>x[0]===t))t='morning';document.body.dataset.theme=t;localStorage.walineThemeV2=t;const _tl=(THEMES.find(x=>x[0]===t)||[])[1]||t;['setThemeDDLabel'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=_tl});renderThemeMenus(t);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg')}
 setTheme(new URLSearchParams(location.search).get('theme')||localStorage.walineThemeV2||CFG.defaultTheme||'morning');
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -126,7 +135,11 @@ document.addEventListener('click',e=>{if(!e.target.closest('.avatarWrap'))$('ava
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('avatarMenu').classList.remove('open')});
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 function syncDarkLabel(){const d=document.body.classList.contains('dark');const ic=d?SUN:MOON;const b=$('darkBtn');if(b)b.innerHTML=ic;const m=$('darkIconMenu');if(m)m.innerHTML=ic;$('darkLabel').textContent=d?'浅色模式':'深色模式';const e=$('darkLabel2');if(e)e.textContent=d?'切换浅色模式':'切换深色模式'}
-function toggleDark(){document.body.classList.toggle('dark');localStorage.dark=document.body.classList.contains('dark')?'1':'';syncDarkLabel();setTheme(document.body.dataset.theme)}
+function toggleDark(){const next=document.body.classList.contains('dark')?'light':'dark';
+ /* 手动选择与当前系统一致时回到跟随系统，否则记为手动覆盖 */
+ if((next==='dark')===sysDark.matches)localStorage.removeItem('walineColorMode');
+ else localStorage.walineColorMode=next;
+ localStorage.removeItem('dark');applyColorMode();syncDarkLabel();setTheme(document.body.dataset.theme)}
 function toggleDD(e,id){e.stopPropagation();const d=$(id),was=d.classList.contains('open');closeDDs();if(!was)d.classList.add('open')}
 function closeDDs(){document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open'))}
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDDs()});
