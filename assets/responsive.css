@@ -101,3 +101,23 @@
  #statusChips::-webkit-scrollbar{display:none}
  #statusChips .chip{flex:0 0 auto;white-space:nowrap}
 }
+
+/* Checkbox contrast: unchecked boxes must read at a glance in every theme.
+   Light surfaces get a black frame; dark surfaces (incl. always-dark Midnight)
+   get a white frame. Checked fills/ticks keep each theme's high-contrast pair
+   (e.g. Morning: black + lime in light mode, lime + black in dark mode). */
+body[data-theme] input[type=checkbox]:not(:checked){
+ border:2px solid #111827!important;background:#fff!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.65)}
+body.dark[data-theme] input[type=checkbox]:not(:checked),
+body[data-theme=midnight] input[type=checkbox]:not(:checked){
+ border-color:#fff!important;background:#111827!important;
+ box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+body[data-theme] input[type=checkbox]:checked::after{
+ color:var(--check-fg);font-weight:900;text-shadow:0 0 1px currentColor}
+body[data-theme=morning] input[type=checkbox]:checked{
+ background:#111827!important;border-color:#111827!important}
+body[data-theme=morning] input[type=checkbox]:checked::after{color:#c4f95d}
+body.dark[data-theme=morning] input[type=checkbox]:checked{
+ background:#c4f95d!important;border-color:#fff!important}
+body.dark[data-theme=morning] input[type=checkbox]:checked::after{color:#111827}
