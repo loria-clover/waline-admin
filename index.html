@@ -510,8 +510,20 @@ body[data-theme=oil]{--check-fg:#1a1a2e}
 input[type=checkbox]:checked::after{content:"✓";width:auto;height:auto;background:none;clip-path:none;
  color:var(--check-fg);font-size:13px;font-weight:800;line-height:1}
 .checkPill input[type=checkbox]:checked::after{font-size:12px}
+
+/* ===== v8: left mark is a product logo, not a second avatar ===== */
+.logo{border-radius:11px!important}
+.logo svg{width:20px;height:20px;display:block}
+#loginLogo svg{width:24px;height:24px}
+body[data-theme=morning] .logo{border-radius:10px!important;width:36px;height:36px}
+body[data-theme=branch] .logo{background:transparent;border:0;box-shadow:none;width:auto;height:auto}
+body[data-theme=branch] .logo svg{width:26px;height:26px}
+body[data-theme=ledger] .logo{border-radius:4px!important}
+body[data-theme=oil] .logo{border-radius:8px!important}
+body[data-theme=paper] .logo{border-radius:12px!important}
+@media(max-width:640px){.logo{width:34px;height:34px}.logo svg{width:18px;height:18px}}
 </style></head><body>
-<div id="loginView" class="login hidden"><div class="logo" id="loginLogo" style="width:48px;height:48px;font-size:22px;margin-bottom:14px">W</div>
+<div id="loginView" class="login hidden"><div class="logo" id="loginLogo" style="width:48px;height:48px;margin-bottom:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
 <h2 style="margin:0 0 4px" id="loginTitle">评论后台</h2><p class="sub" style="margin-top:0">登录你的 Waline 管理员账号</p>
 <label>Waline 服务地址</label><input id="server" type="url" placeholder="https://your-waline.example.com">
 <label>邮箱</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
@@ -520,7 +532,7 @@ input[type=checkbox]:checked::after{content:"✓";width:auto;height:auto;backgro
 <p class="sub" style="text-align:center"><a href="?demo=1">演示模式</a></p></div>
 
 <div id="app" class="wrap hidden">
-<header><div class="brand"><span class="logo" id="siteLogo">W</span><div style="min-width:0"><div class="ttl" id="siteTitle">评论后台</div><div class="sub" id="who"></div></div></div>
+<header><div class="brand"><span class="logo" id="siteLogo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div style="min-width:0"><div class="ttl" id="siteTitle">评论后台</div><div class="sub" id="who"></div></div></div>
 <div class="topctl"><div class="dd right" id="themeDD"><button class="ddBtn" onclick="toggleDD(event,'themeDD')" aria-haspopup="listbox"><span id="themeDDLabel">晨台</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddMenu" id="themeDDMenu"></div></div><button class="iconBtn" id="darkBtn" onclick="toggleDark()" title="深浅色" aria-label="深浅色切换"></button>
 <button class="iconBtn" id="refreshBtn" onclick="refreshAll()" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
 <div class="avatarWrap"><button class="avatarBtn" id="avatarBtn" onclick="toggleMenu(event)" aria-haspopup="menu" aria-label="账号菜单">L</button>
@@ -585,7 +597,6 @@ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g
 let SITE_NAME=localStorage.walineSiteName||CFG.siteName||'';
 function applySiteName(){const n=SITE_NAME||'评论后台';document.title=(SITE_NAME?SITE_NAME+' · ':'')+'评论后台';
  ['siteTitle','loginTitle'].forEach(i=>{const e=$(i);if(e)e.textContent=n});
- const ch=(SITE_NAME||'W').trim()[0].toUpperCase();['siteLogo','loginLogo'].forEach(i=>{const e=$(i);if(e)e.textContent=ch});
  const inp=$('setSiteName');if(inp)inp.value=SITE_NAME}
 function saveSiteName(){SITE_NAME=$('setSiteName').value.trim();localStorage.walineSiteName=SITE_NAME;applySiteName();enterSub();toast('站点名称已保存')}
 function enterSub(){const w=$('who');if(w)w.textContent=(DEMO?'演示模式':'评论后台')+(SITE_NAME&&document.getElementById('siteTitle').textContent!==SITE_NAME?' · '+SITE_NAME:'')}
