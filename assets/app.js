@@ -26,12 +26,33 @@ async function loadAll(refresh){
  try{const [a,w,s]=await Promise.all([fetchStatus('approved'),fetchStatus('waiting'),fetchStatus('spam')]);
   const seen=new Map();[...a,...w,...s].forEach(c=>seen.set(c.objectId,c));all=[...seen.values()].sort((x,y)=>y.time-x.time);renderAll();if(refresh)toast('已刷新')}
  catch(e){if(e.errno===401||e.errno===403)return sessionExpired();renderAll();toast('加载失败：'+e.message)}}
-function repliedIds(){const s=new Set();all.forEach(c=>{if(c.type==='administrator'&&c.pid)s.add(c.pid)});return s}
+/* 博主识别：type 优先；但博主也可能用未登录 API 回复（type=guest、user_id 为空），
+   再用管理员邮箱、或昵称+主页与配置一致来认，避免博主评论被标未回复、读者已被回复仍显示未回复 */
+const normId=v=>v==null?'':String(v), normUrl=u=>String(u||'').trim().replace(/\/+$/,'').toLowerCase();
+function isAdmin(c){if(!c)return false;if(c.type==='administrator')return true;
+ const mail=String(c.mail||'').trim().toLowerCase();
+ if(mail&&[CFG.adminMail,typeof me!=='undefined'?me.mail:''].some(m=>m&&mail===String(m).trim().toLowerCase()))return true;
+ const nick=String(c.nick||'').trim();
+ return !!nick&&[CFG.adminNick,typeof me!=='undefined'?me.name:''].some(n=>n&&nick===String(n).trim())
+  &&!!normUrl(c.link)&&normUrl(c.link)===normUrl(CFG.siteURL)}
+/* 已回复：读者评论的子树里有博主回复（pid 链，id 统一转字符串防数字/字符串不一致）；
+   pid 缺失或父级不在列表时，用 rid 兜底标记根评论 */
+function repliedIds(){const s=new Set(),kids=new Map();
+ all.forEach(c=>{const p=normId(c.pid);if(p){if(!kids.has(p))kids.set(p,[]);kids.get(p).push(c)}});
+ const memo=new Map();
+ const hasAdminBelow=c=>{const id=normId(c.objectId);if(memo.has(id))return memo.get(id);
+  memo.set(id,false); /* 防环 */
+  const r=(kids.get(id)||[]).some(k=>isAdmin(k)||hasAdminBelow(k));memo.set(id,r);return r};
+ all.forEach(c=>{if(hasAdminBelow(c))s.add(normId(c.objectId))});
+ all.forEach(c=>{if(isAdmin(c)){const p=normId(c.pid),r=normId(c.rid);
+  if(p)s.add(p);if(r&&r!==normId(c.objectId))s.add(r)}});
+ return s}
+const isUnreplied=(c,rep)=>!isAdmin(c)&&c.status==='approved'&&!rep.has(normId(c.objectId));
 function renderAll(){renderDash();renderChips();renderArtSel();renderList();renderUsers();
  const w=all.filter(c=>c.status==='waiting').length;$('waitBadge').textContent=w?`(${w})`:''}
 function renderDash(){const today=new Date().toLocaleDateString('zh-CN',{timeZone:'Asia/Singapore'});
  const isToday=c=>new Date(c.time).toLocaleDateString('zh-CN',{timeZone:'Asia/Singapore'})===today;
- const rep=repliedIds(), un=all.filter(c=>c.type!=='administrator'&&c.status==='approved'&&!rep.has(c.objectId));
+ const rep=repliedIds(), un=all.filter(c=>isUnreplied(c,rep));
  const stats=[[all.length,'总评论'],[all.filter(isToday).length,'今日'],[all.filter(c=>c.status==='waiting').length,'待审核'],
  [all.filter(c=>c.status==='spam').length,'垃圾'],[all.filter(c=>c.url==='/links/').length,'友链申请'],[un.length,'未回复']];
  $('stats').innerHTML=stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
@@ -52,17 +73,17 @@ function renderArtSel(){const urls=[...new Set(all.map(c=>c.url))];
 function pickArt(u){artFilter=u;page=1;closeDDs();renderArtSel();renderList()}
 function filtered(){const kw=$('kw').value.trim().toLowerCase(),art=artFilter,rep=repliedIds();
  return all.filter(c=>(status==='all'||(status==='links'?c.url==='/links/':c.status===status))&&(!art||c.url===art)
- &&(!$('onlyUnreplied').checked||(c.type!=='administrator'&&!rep.has(c.objectId)))
+ &&(!$('onlyUnreplied').checked||isUnreplied(c,rep))
  &&(!kw||(c.nick+' '+(c.mail||'')+' '+c.comment.replace(/<[^>]+>/g,'')).toLowerCase().includes(kw)))}
 function renderList(){const rows=filtered(),pages=Math.max(Math.ceil(rows.length/PS),1);page=Math.min(page,pages);
  const rep=repliedIds();
  $('list').innerHTML=rows.slice((page-1)*PS,page*PS).map(c=>`<div class="cmt ${c.status} ${c.url==='/links/'?'linkapp':''}" id="cmt-${c.objectId}" tabindex="-1">
  <div class="chead"><input type="checkbox" ${sel.has(c.objectId)?'checked':''} onchange="toggleSel(${c.objectId},this.checked)">
  <img src="${esc(c.avatar||'')}" alt="" onerror="this.style.display='none'"><span class="nick">${esc(c.nick)}</span>
- ${c.type==='administrator'?'<span class="tag">博主</span>':''}${c.sticky?'<span class="tag">置顶</span>':''}
+ ${isAdmin(c)?'<span class="tag">博主</span>':''}${c.sticky?'<span class="tag">置顶</span>':''}
  ${c.url==='/links/'?'<span class="tag amber">友链申请</span>':''}
  ${c.status==='waiting'?'<span class="tag amber">待审核</span>':c.status==='spam'?'<span class="tag red">垃圾</span>':''}
- ${c.type!=='administrator'&&!rep.has(c.objectId)&&c.status==='approved'?'<span class="tag amber">未回复</span>':''}
+ ${isUnreplied(c,rep)?'<span class="tag amber">未回复</span>':''}
  <span class="meta">${fmt(c.time)} · ${esc(c.addr||'')} ${esc(c.browser||'')} ${esc(c.os||'')}</span></div>
  <div class="meta" style="margin-top:4px">在 <a href="${esc((CFG.siteURL||'')+c.url)}" target="_blank" rel="noopener">${esc(title(c.url))}</a>${c.mail?' · '+esc(c.mail):''}${c.link?' · <a href="'+esc(c.link)+'" target="_blank" rel="noopener">'+esc(c.link)+'</a>':''}${c.like?' · ♥ '+c.like:''}</div>
  <div class="body">${c.comment}</div>
