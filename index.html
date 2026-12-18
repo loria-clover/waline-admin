@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Waline 评论后台</title><meta name="theme-color" content="#f7f8fa"><script src="config.js"></script>
+<title>评论后台</title><meta name="theme-color" content="#f7f8fa"><script src="config.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><path d='M28 32h44M28 50h44M28 68h26' stroke='white' stroke-width='9' stroke-linecap='round'/></svg>">
 <style>
 :root{--bg:#f7f8fa;--card:#ffffff;--ink:#1c2430;--soft:#68707d;--line:#e3e7ee;--green:#0f766e;--green2:#e6f4f1;--amber:#b45309;--amberbg:#fef3c7;--red:#b91c1c;--redbg:#fee2e2;--shadow:0 1px 3px rgba(20,30,50,.06)}
@@ -418,9 +418,82 @@ body[data-theme=oil] .ddBtn{border-width:2px;font-weight:700}
 .tableWrap table{min-width:600px}
 .tableWrap td,.tableWrap th{white-space:nowrap}
 @media(max-width:640px){.wrap{padding:16px 14px 64px!important}.ddBtn{height:36px;padding:0 12px;max-width:150px}header .dd{display:none}}
+
+/* ===== v6: breathing room, one-line toolbar, themed checkboxes, site name ===== */
+.wrap{padding-top:38px!important}
+header{padding-bottom:20px!important;margin-bottom:4px}
+nav{margin:20px 0 24px!important}
+.brand{gap:14px}
+.brand .ttl{font-size:21px;line-height:1.3}
+.brand .sub{margin-top:3px}
+.topctl{gap:10px}
+.cards{margin-top:4px}
+.toolbar{margin:16px 0 12px}
+@media(max-width:640px){
+ .wrap{padding-top:24px!important}
+ header{padding-bottom:16px!important}
+ nav{margin:16px 0 20px!important}
+ .brand .ttl{font-size:17px!important}
+}
+/* toolbar: one line on PC, search + one compact row on mobile */
+.filterBar{display:flex!important;flex-wrap:nowrap;gap:10px;align-items:center;margin:12px 0 16px}
+.filterBar input[type=search]{flex:1 1 160px;min-width:0;width:auto}
+.filterBar .dd{flex:none}
+.filterBar .ddBtn{max-width:190px}
+.checkPill{flex:none}
+.exportGrp{flex:none;margin-left:0}
+@media(max-width:720px){
+ .filterBar{flex-wrap:wrap}
+ .filterBar input[type=search]{flex:1 1 100%}
+ .filterBar .dd{flex:1 1 auto;min-width:0}
+ .filterBar .ddBtn{width:100%;max-width:none;justify-content:space-between}
+ .checkPill{padding:0 11px}
+ .exportGrp{gap:6px}
+ .exportGrp .btn{padding:0 11px}
+}
+@media(max-width:400px){
+ .checkPill{font-size:13px;padding:0 9px}
+ .exportGrp .btn{font-size:13px;padding:0 9px}
+}
+/* themed checkboxes */
+:root{--check-bg:var(--green);--check-fg:#fff;--check-radius:6px}
+body[data-theme=morning]{--check-bg:#1a2227;--check-fg:#c4f95d;--check-radius:50%}
+body[data-theme=morning].dark{--check-bg:#c4f95d;--check-fg:#1a2227}
+body[data-theme=paper]{--check-radius:50%}
+body[data-theme=ledger]{--check-radius:3px}
+body[data-theme=oil]{--check-radius:7px}
+body[data-theme=branch]{--check-radius:5px}
+body[data-theme=midnight]{--check-fg:#0b0e14}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:none;margin:0;cursor:pointer;
+ border:1.5px solid var(--line);border-radius:var(--check-radius);background:var(--card);
+ display:inline-grid;place-items:center;transition:background .15s,border-color .15s,transform .1s;vertical-align:middle}
+input[type=checkbox]:hover{border-color:var(--check-bg)}
+input[type=checkbox]:active{transform:scale(.92)}
+input[type=checkbox]:checked{background:var(--check-bg);border-color:var(--check-bg)}
+input[type=checkbox]:checked::after{content:"";width:11px;height:11px;background:var(--check-fg);
+ clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%)}
+input[type=checkbox]:focus-visible{outline:2px solid var(--check-bg);outline-offset:2px}
+body[data-theme=oil] input[type=checkbox]{border-width:2px;border-color:var(--ink)}
+body[data-theme=oil] input[type=checkbox]:checked{box-shadow:2px 2px 0 var(--ink)}
+.checkPill input[type=checkbox]{width:17px;height:17px}
+.chead input[type=checkbox]{margin-right:2px}
+
+input[type=checkbox]{width:19px!important;height:19px!important;padding:0!important}
+.checkPill input[type=checkbox]{width:17px!important;height:17px!important}
+body[data-theme=morning] input[type=checkbox]{border-color:#9aa3ab;background:#fff}
+body[data-theme=morning].dark input[type=checkbox]{border-color:#3a4249;background:#262c31}
+@media(max-width:720px){
+ .filterBar{gap:8px}
+ .filterBar .dd{flex:1 1 96px}
+ .filterBar .ddBtn{padding:0 10px;font-size:13.5px}
+ .checkPill{font-size:13px;padding:0 9px;gap:6px}
+ .exportGrp{gap:6px}
+ .exportGrp .btn{font-size:13px;padding:0 9px}
+}
+@media(max-width:720px){.filterBar .dd{flex:0 1 118px;min-width:104px}.filterBar .ddBtn{width:100%}}
 </style></head><body>
-<div id="loginView" class="login hidden"><div class="logo" style="width:48px;height:48px;font-size:22px;margin-bottom:14px">W</div>
-<h2 style="margin:0 0 4px">Waline 评论后台</h2><p class="sub" style="margin-top:0">登录你的 Waline 管理员账号</p>
+<div id="loginView" class="login hidden"><div class="logo" id="loginLogo" style="width:48px;height:48px;font-size:22px;margin-bottom:14px">W</div>
+<h2 style="margin:0 0 4px" id="loginTitle">评论后台</h2><p class="sub" style="margin-top:0">登录你的 Waline 管理员账号</p>
 <label>Waline 服务地址</label><input id="server" type="url" placeholder="https://your-waline.example.com">
 <label>邮箱</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
 <label>密码</label><input id="pwd" type="password" autocomplete="current-password">
@@ -428,7 +501,7 @@ body[data-theme=oil] .ddBtn{border-width:2px;font-weight:700}
 <p class="sub" style="text-align:center"><a href="?demo=1">演示模式</a></p></div>
 
 <div id="app" class="wrap hidden">
-<header><div class="brand"><span class="logo">W</span><div style="min-width:0"><div class="ttl">Waline 评论后台</div><div class="sub" id="who"></div></div></div>
+<header><div class="brand"><span class="logo" id="siteLogo">W</span><div style="min-width:0"><div class="ttl" id="siteTitle">评论后台</div><div class="sub" id="who"></div></div></div>
 <div class="topctl"><div class="dd right" id="themeDD"><button class="ddBtn" onclick="toggleDD(event,'themeDD')" aria-haspopup="listbox"><span id="themeDDLabel">晨台</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddMenu" id="themeDDMenu"></div></div><button class="iconBtn" id="darkBtn" onclick="toggleDark()" title="深浅色" aria-label="深浅色切换"></button>
 <button class="iconBtn" id="refreshBtn" onclick="refreshAll()" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
 <div class="avatarWrap"><button class="avatarBtn" id="avatarBtn" onclick="toggleMenu(event)" aria-haspopup="menu" aria-label="账号菜单">L</button>
@@ -450,7 +523,7 @@ body[data-theme=oil] .ddBtn{border-width:2px;font-weight:700}
 <div class="filterBar"><input type="search" id="kw" placeholder="搜索昵称 / 内容 / 邮箱" oninput="page=1;renderList()">
 <div class="dd" id="artDD"><button class="ddBtn" onclick="toggleDD(event,'artDD')"><span id="artDDLabel">全部文章</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddMenu" id="artDDMenu"></div></div>
 <label class="checkPill"><input type="checkbox" id="onlyUnreplied" onchange="page=1;renderList()">只看未回复</label>
-<div class="exportGrp"><button class="btn sm" onclick="exportData('json')">导出 JSON</button><button class="btn sm" onclick="exportData('csv')">CSV</button></div></div>
+<div class="exportGrp"><button class="btn sm" onclick="exportData('json')">JSON</button><button class="btn sm" onclick="exportData('csv')">CSV</button></div></div>
 <div class="toolbar hidden" id="batchBar"><span id="batchN"></span>
 <button class="btn sm pri" onclick="batch('approved')">批量通过</button><button class="btn sm" onclick="batch('spam')">批量垃圾</button>
 <button class="btn sm danger" onclick="batch('delete')">批量删除</button></div>
@@ -474,8 +547,9 @@ body[data-theme=oil] .ddBtn{border-width:2px;font-weight:700}
 <div class="panel"><h3>偏好与服务</h3>
 <div class="field"><label>默认主题</label><div class="dd" id="setThemeDD"><button class="ddBtn" onclick="toggleDD(event,'setThemeDD')"><span id="setThemeDDLabel">晨台</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddMenu" id="setThemeDDMenu"></div></div></div>
 <div class="field"><label>外观</label><button class="btn" onclick="toggleDark()"><span id="darkLabel2">切换深色模式</span></button></div>
+<div class="field"><label>站点名称</label><input id="setSiteName" type="text" placeholder="如：Loria 的小屋"></div>
 <div class="field"><label>Waline 服务地址 serverURL</label><input id="setServer" type="url"></div>
-<button class="btn" onclick="saveServer()">保存服务地址</button><div class="hint">保存后退出登录，用新服务重新登录</div></div>
+<button class="btn" onclick="saveSiteName()">保存站点名称</button> <button class="btn" onclick="saveServer()">保存服务地址</button><div class="hint">保存后退出登录，用新服务重新登录</div></div>
 </div></div></section>
 </div><div class="toast" id="toast"></div><div id="demoBar"><b>风格</b></div>
 
@@ -488,13 +562,21 @@ if(localStorage.dark)document.body.classList.add('dark');
 const THEMES=[['morning','晨台'],['branch','枝线'],['paper','暖纸四叶草'],['inbox','收件箱'],['tower','瞭望台'],['midnight','深夜'],['ledger','账台'],['oil','油油']];function setTheme(t){if(!THEMES.some(x=>x[0]===t))t='morning';document.body.dataset.theme=t;localStorage.walineTheme=t;const _tl=(THEMES.find(x=>x[0]===t)||[])[1]||t;['themeDDLabel','setThemeDDLabel'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=_tl});renderThemeMenus(t);document.querySelectorAll('#demoBar button').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg')}
 if(DEMO)document.body.classList.add('demo');document.getElementById('demoBar').innerHTML='<b>风格切换</b>'+THEMES.map(x=>`<button data-theme="${x[0]}" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('');setTheme(new URLSearchParams(location.search).get('theme')||localStorage.walineTheme||CFG.defaultTheme||'morning');
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let SITE_NAME=localStorage.walineSiteName||CFG.siteName||'';
+function applySiteName(){const n=SITE_NAME||'评论后台';document.title=(SITE_NAME?SITE_NAME+' · ':'')+'评论后台';
+ ['siteTitle','loginTitle'].forEach(i=>{const e=$(i);if(e)e.textContent=n});
+ const ch=(SITE_NAME||'W').trim()[0].toUpperCase();['siteLogo','loginLogo'].forEach(i=>{const e=$(i);if(e)e.textContent=ch});
+ const inp=$('setSiteName');if(inp)inp.value=SITE_NAME}
+function saveSiteName(){SITE_NAME=$('setSiteName').value.trim();localStorage.walineSiteName=SITE_NAME;applySiteName();enterSub();toast('站点名称已保存')}
+function enterSub(){const w=$('who');if(w)w.textContent=(DEMO?'演示模式':'评论后台')+(SITE_NAME&&document.getElementById('siteTitle').textContent!==SITE_NAME?' · '+SITE_NAME:'')}
 const title=u=>TITLES[u]||u, fmt=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Singapore',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
 async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...opt.headers}});const j=await r.json();if(j.errno)throw new Error(j.errmsg||j.errno);return j.data}
 async function login(){API=$('server').value.trim().replace(/\/$/,'');localStorage.walineServer=API;try{if(!API)throw new Error('请填写 Waline 服务地址');const d=await api('/api/token',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('pwd').value})});
  if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
 function logout(){localStorage.removeItem('walineToken');location.reload()}
-function enter(name){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=(DEMO?'演示模式':(name||'管理员'))+(CFG.siteName?' · '+CFG.siteName:'');loadAll();loadMe()}
+function enter(name){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');applySiteName();enterSub();loadAll();loadMe()}
 async function fetchStatus(st){let out=[],p=1;while(p<=10){const d=await api(`/api/comment?type=list&page=${p}&pageSize=100&status=${st}`);out.push(...(d.data||[]));if(p>=(d.totalPages||1))break;p++}return out}
 async function loadAll(refresh){
  if(DEMO){all=mock();renderAll();return}
@@ -590,7 +672,7 @@ function gotoComment(id){status='all';artFilter='';$('kw').value='';$('onlyUnrep
  const rows=filtered(),idx=rows.findIndex(c=>c.objectId===id);page=idx>=0?Math.floor(idx/PS)+1:1;
  tab('list');renderChips();renderArtSel();renderList();
  setTimeout(()=>{const el=$('cmt-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('flash'),2500)}},60)}
-syncDarkLabel();renderThemeMenus(document.body.dataset.theme);
+syncDarkLabel();renderThemeMenus(document.body.dataset.theme);applySiteName();
 async function refreshAll(){const b=$('refreshBtn');b.classList.add('spin');await loadAll(true);setTimeout(()=>b.classList.remove('spin'),400)}
 function renderMe(){$('menuName').textContent=me.name;$('menuMail').textContent=me.mail;
  $('avatarBtn').innerHTML=me.avatar?`<img src="${esc(me.avatar)}" alt="">`:esc((me.name||'A')[0].toUpperCase());
@@ -618,6 +700,7 @@ async function changePassword(){const o=$('pwdOld').value,n=$('pwdNew').value,n2
 function saveServer(){const v=$('setServer').value.trim().replace(/\/$/,'');if(!v)return toast('服务地址不能为空');
  localStorage.walineServer=v;toast('已保存，退出后重新登录');setTimeout(logout,700)}
 syncDarkLabel();
+if(DEMO&&new URLSearchParams(location.search).get('tab'))setTimeout(()=>tab(new URLSearchParams(location.search).get('tab')),200);
 if(DEMO&&new URLSearchParams(location.search).has('menu'))setTimeout(()=>$('avatarMenu').classList.add('open'),300);
 if(DEMO&&new URLSearchParams(location.search).has('settings'))setTimeout(openSettings,300);
 
