@@ -30,11 +30,23 @@ function sessionExpired(){localStorage.removeItem('walineToken');token='';sessio
    只回传给配置的站点 origin（siteURL / openerOrigins），防任意站点开窗套 token。 */
 let _notifiedToken='';
 function notifyOpener(user){
- if(DEMO||!window.opener)return;
- const origin=new URLSearchParams(location.search).get('opener');
+ if(DEMO)return;
+ const qs=new URLSearchParams(location.search);
+ const origin=qs.get('opener');
  if(!origin)return;
  const allow=[CFG.siteURL,...(CFG.openerOrigins||[])].map(u=>{try{return new URL(u).origin}catch(e){return ''}});
  if(!allow.includes(origin))return;
+ /* PWA standalone 里 window.open 没有 opener，postMessage 失效：
+    带 return 地址时登录后跳回博客页，状态放 fragment，博客读入后清掉 */
+ if(!window.opener){
+  const ret=qs.get('return');
+  let retOrigin='';try{retOrigin=new URL(ret).origin}catch(e){}
+  if(ret&&allow.includes(retOrigin)){
+   const payload=(user&&user.token)?btoa(unescape(encodeURIComponent(JSON.stringify(user)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):'';
+   location.href=ret.split('#')[0]+'#walineUser='+payload;
+  }
+  return;
+ }
  if(user&&user.token&&_notifiedToken===user.token)return;
  _notifiedToken=(user&&user.token)||'';
  try{window.opener.postMessage({type:'userInfo',data:user||{}},origin)}catch(e){}
