@@ -94,3 +94,10 @@
 @media(max-width:640px){.logo{width:34px;height:34px}.logo svg{width:18px;height:18px}}
 
 @media(max-width:640px){header #themeDD{display:block}}
+
+/* Mobile status filters: one row, swipe horizontally when overflowing */
+@media(max-width:720px){
+ #statusChips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+ #statusChips::-webkit-scrollbar{display:none}
+ #statusChips .chip{flex:0 0 auto;white-space:nowrap}
+}
