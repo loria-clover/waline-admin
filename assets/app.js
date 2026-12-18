@@ -25,9 +25,24 @@ const title=u=>TITLES[u]||u, fmt=t=>new Date(t).toLocaleString('zh-CN',{timeZone
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
 async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...opt.headers}});let j={};try{j=await r.json()}catch(e){}if(j.errno||!r.ok){const e=new Error(j.errmsg||('HTTP '+r.status));e.errno=j.errno||r.status;throw e}return j.data}
 function sessionExpired(){localStorage.removeItem('walineToken');token='';sessionStorage.walineExpired='1';location.reload()}
+/* 从博客评论区新开页面进来时（?opener=<博客origin>），登录后按 Waline 官方机制
+   postMessage({type:'userInfo',data}) 回传 opener，博客写入 WALINE_USER 同步身份。
+   只回传给配置的站点 origin（siteURL / openerOrigins），防任意站点开窗套 token。 */
+let _notifiedToken='';
+function notifyOpener(user){
+ if(DEMO||!window.opener)return;
+ const origin=new URLSearchParams(location.search).get('opener');
+ if(!origin)return;
+ const allow=[CFG.siteURL,...(CFG.openerOrigins||[])].map(u=>{try{return new URL(u).origin}catch(e){return ''}});
+ if(!allow.includes(origin))return;
+ if(user&&user.token&&_notifiedToken===user.token)return;
+ _notifiedToken=(user&&user.token)||'';
+ try{window.opener.postMessage({type:'userInfo',data:user||{}},origin)}catch(e){}
+ if(user&&user.token)toast('已同步登录状态到博客评论区');
+}
 async function login(){API=$('server').value.trim().replace(/\/$/,'');localStorage.walineServer=API;try{if(!API)throw new Error('请填写 Waline 服务地址');const d=await api('/api/token',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('pwd').value})});
- if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
-function logout(){localStorage.removeItem('walineToken');location.reload()}
+ if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;localStorage.walineUserInfo=JSON.stringify(d);notifyOpener(d);enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
+function logout(){notifyOpener({});localStorage.removeItem('walineToken');localStorage.removeItem('walineUserInfo');location.reload()}
 function enter(name){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');applySiteName();enterSub();loadAll();loadMe()}
 async function fetchStatus(st){let out=[],p=1;while(p<=10){const d=await api(`/api/comment?type=list&page=${p}&pageSize=100&status=${st}`);out.push(...(d.data||[]));if(p>=(d.totalPages||1))break;p++}return out}
 async function loadAll(refresh){
@@ -172,7 +187,9 @@ function previewAvatar(){const u=$('setAvatar').value.trim();$('setAvatarImg').c
 async function loadMe(){if(DEMO){me={name:'Loria',mail:CFG.adminMail||'demo@example.com',avatar:'',url:CFG.siteURL||'',id:1};renderMe();return}
  try{const d=await api('/api/user');const u=Array.isArray(d)?(d.find(x=>x.type==='administrator')||d[0]):(d.data?d.data[0]:d);
   if(u){me={name:u.display_name||me.name,mail:u.email||me.mail,avatar:u.avatar||'',url:u.url||me.url,id:u.objectId}}}catch(e){}
- renderMe()}
+ renderMe();
+ /* 已登录状态从博客打开后台时，也回传一次身份（博客端按 token 去重，不会反复刷新） */
+ if(token)notifyOpener({token,display_name:me.name,email:me.mail,avatar:me.avatar,url:me.url,type:'administrator',objectId:me.id})}
 function openSettings(){$('avatarMenu').classList.remove('open');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  ['dash','list','users'].forEach(x=>$('tab-'+x).classList.add('hidden'));$('tab-settings').classList.remove('hidden');loadMe()}
 async function saveProfile(){me.name=$('setNick').value.trim()||me.name;me.mail=$('setMail').value.trim();me.avatar=$('setAvatar').value.trim();me.url=$('setUrl').value.trim();
