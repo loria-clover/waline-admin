@@ -4,6 +4,22 @@
 
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+## 截图
+
+默认主题「晨台」：
+
+![晨台 PC](docs/screenshots/morning-desktop.png)
+
+![晨台手机](docs/screenshots/morning-mobile.png)
+
+其他主题示例（暖纸四叶草 / 枝线）：
+
+![暖纸四叶草](docs/screenshots/paper-desktop.png)
+
+![枝线](docs/screenshots/branch-desktop.png)
+
+在线演示：https://loria-comment-admin.vercel.app/?demo=1 （底部可切换全部 8 套主题）
+
 ## 为什么做这个
 
 Waline 官方后台能用，但不好看、不好用：移动端挤、筛选弱、没有数据概览。这个后台把评论管理当作「收件箱分拣」来做：先看待处理，再逐条回复/审核。
