@@ -1,0 +1,39 @@
+/* Waline Admin theme: Branch 枝线 — edit freely, keep selectors scoped to body[data-theme=branch] */
+body[data-theme=branch] .wrap{max-width:1060px;padding-top:44px}
+body[data-theme=branch] header{border:0;align-items:flex-end;padding-bottom:8px}
+body[data-theme=branch] .logo{background:transparent;color:var(--green);font-family:"New York","Songti SC",STSong,serif;font-size:30px;width:auto;height:auto}
+body[data-theme=branch] .ttl{font-family:"New York","Songti SC",STSong,serif;font-size:40px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+body[data-theme=branch] .sub{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+body[data-theme=branch] header .btn,body[data-theme=branch] header select{border:0;background:transparent;color:var(--soft)}
+body[data-theme=branch] header .btn:hover{color:var(--ink)}
+body[data-theme=branch] nav{border:0;background:#edf0eb;border-radius:12px;padding:4px;display:inline-flex;margin:18px 0 26px}
+body[data-theme=branch] nav button{border:0;border-radius:9px;padding:7px 22px;color:var(--soft)}
+body[data-theme=branch] nav button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(36,38,41,.08)}
+body[data-theme=branch] .cards{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 8px}
+body[data-theme=branch] .stat{border:0;background:transparent;padding:2px 26px 2px 0;margin-right:26px}
+body[data-theme=branch] .stat b{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:22px;font-weight:600}
+body[data-theme=branch] .stat span{font-size:12px}
+body[data-theme=branch] .panel{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:24px 0}
+body[data-theme=branch] .panel h3{font-family:"New York","Songti SC",STSong,serif;font-size:20px}
+body[data-theme=branch] .trend div{background:#d9ded6;border-radius:3px 3px 0 0}
+body[data-theme=branch] .trend div:last-child{background:var(--green)}
+body[data-theme=branch] .bar .fl{background:var(--green)}
+body[data-theme=branch] .chip{border:0;background:transparent;color:var(--soft)}
+body[data-theme=branch] .chip.on{background:var(--green2);color:var(--green)}
+body[data-theme=branch] input,body[data-theme=branch] select,body[data-theme=branch] textarea{background:#fff}
+body[data-theme=branch] .btn.pri{background:#242629;border-color:#242629;border-radius:999px;padding:0 20px}
+body[data-theme=branch] .cmt{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:16px 10px;margin:0;transition:background .14s cubic-bezier(.22,.72,.22,1)}
+body[data-theme=branch] .cmt:hover{background:#f4f6f3}
+body[data-theme=branch] .cmt.waiting,body[data-theme=branch] .cmt.linkapp{border-left:0;background:linear-gradient(90deg,#eef3e6,transparent 220px)}
+body[data-theme=branch] .meta{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+body[data-theme=branch] .tag{background:var(--green2);border-radius:5px;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+body[data-theme=branch] .acts{opacity:.5;transition:opacity .14s}
+body[data-theme=branch] .cmt:hover .acts{opacity:1}
+body[data-theme=branch].dark{--bg:#191b1a;--card:#202322;--ink:#eceeed;--soft:#a3a8a5;--line:#333836;--green:#8fc7ae;--green2:#26332c;--amberbg:#3a2f16;--redbg:#3a2320}
+body[data-theme=branch].dark nav{background:#232726}
+body[data-theme=branch].dark nav button.on{background:#313634;color:var(--ink)}
+body[data-theme=branch].dark .btn.pri{background:#eceeed;color:#191b1a;border-color:#eceeed}
+body[data-theme=branch] header{align-items:center}
+body[data-theme=branch]{--check-radius:5px}
+body[data-theme=branch] .logo{background:transparent;border:0;box-shadow:none;width:auto;height:auto}
+body[data-theme=branch] .logo svg{width:26px;height:26px}

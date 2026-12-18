@@ -1,0 +1,42 @@
+/* Waline Admin theme: Morning 晨台 (default) — edit freely, keep selectors scoped to body[data-theme=morning] */
+body[data-theme=morning] .wrap{max-width:none;margin:0;padding:0;display:grid;grid-template-columns:212px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+body[data-theme=morning] header{grid-row:1;flex-direction:column;align-items:flex-start;border:0;padding:26px 18px 10px;gap:8px}
+body[data-theme=morning] header .sp{display:none}
+body[data-theme=morning] .logo{background:#1a2227;border-radius:50%;width:34px;height:34px;font-size:14px}
+body[data-theme=morning] .ttl{font-size:16px}
+body[data-theme=morning] header .btn,body[data-theme=morning] header select{width:100%;background:#edeeee;border:0;border-radius:999px}
+body[data-theme=morning] nav{grid-row:2;flex-direction:column;border:0;margin:0;padding:10px 14px;gap:6px;align-items:stretch}
+body[data-theme=morning] nav button{text-align:left;border:0;border-radius:999px;padding:11px 18px;color:#59636b}
+body[data-theme=morning] nav button.on{background:#1a2227;color:#fff;font-weight:600}
+body[data-theme=morning] section{grid-column:2;grid-row:1/3;padding:26px 30px 56px;min-width:0}
+body[data-theme=morning] #tab-dash{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-content:start}
+body[data-theme=morning] #tab-dash.hidden{display:none}
+body[data-theme=morning] .cards{grid-column:1/-1;grid-template-columns:repeat(6,1fr);gap:14px;margin:0}
+body[data-theme=morning] .stat{padding:18px;border:0}
+body[data-theme=morning] .stat b{font-size:27px;letter-spacing:-.02em}
+body[data-theme=morning] .panel{border:0;margin:0;padding:20px 22px}
+body[data-theme=morning] .trend div{background:repeating-linear-gradient(45deg,#d6dade 0 2px,#eef0f1 2px 6px);border-radius:999px;max-width:44px}
+body[data-theme=morning] .trend div:last-child{background:var(--lime)}
+body[data-theme=morning] .bar .fl{background:var(--lime)}
+body[data-theme=morning] .chip{border:0;background:#edeeee}
+body[data-theme=morning] .chip.on{background:#1a2227;color:#fff}
+body[data-theme=morning] input,body[data-theme=morning] select,body[data-theme=morning] textarea{background:#edeeee;border:0;border-radius:999px}
+body[data-theme=morning] textarea{border-radius:14px}
+body[data-theme=morning] .btn{border:0;background:#edeeee;border-radius:999px}
+body[data-theme=morning] .btn.pri{background:#1a2227;color:#fff}
+body[data-theme=morning] .cmt{border:0;padding:18px 20px}
+body[data-theme=morning].dark{--bg:#14181b;--card:#1d2226;--ink:#eef1f1;--soft:#98a0a7;--line:#2b3238;--green2:#1d2b1f;--amberbg:#3a2c10;--redbg:#3a1d1d;--shadow:none}
+body[data-theme=morning].dark header .btn,body[data-theme=morning].dark header select,body[data-theme=morning].dark input,body[data-theme=morning].dark select,body[data-theme=morning].dark .chip,body[data-theme=morning].dark .btn{background:#262c31;color:var(--ink)}
+body[data-theme=morning].dark nav button.on,body[data-theme=morning].dark .chip.on,body[data-theme=morning].dark .btn.pri{background:var(--lime);color:#1a2227}
+/* morning todo panel: light in light mode */
+body[data-theme=morning] #todoPanel{background:#f4fbe9;color:var(--ink);border:1px solid #e2f2c8}
+body[data-theme=morning] #todoPanel .meta{color:var(--soft)}
+body[data-theme=morning].dark #todoPanel{background:#232a20;color:#eef1f1;border-color:#33402c}
+body[data-theme=morning].dark #todoPanel .meta{color:#a8b39d}
+body[data-theme=morning] .ddBtn{background:#edeeee;border:0}
+body[data-theme=morning].dark .ddBtn{background:#262c31;color:var(--ink)}
+body[data-theme=morning]{--check-bg:#1a2227;--check-fg:#c4f95d;--check-radius:50%}
+body[data-theme=morning].dark{--check-bg:#c4f95d;--check-fg:#1a2227}
+body[data-theme=morning] input[type=checkbox]{border-color:#9aa3ab;background:#fff}
+body[data-theme=morning].dark input[type=checkbox]{border-color:#3a4249;background:#262c31}
+body[data-theme=morning] .logo{border-radius:10px!important;width:36px;height:36px}

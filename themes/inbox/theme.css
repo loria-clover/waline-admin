@@ -1,0 +1,13 @@
+/* Waline Admin theme: Inbox 收件箱 — edit freely, keep selectors scoped to body[data-theme=inbox] */
+body[data-theme=inbox] header{grid-column:1/-1}
+body[data-theme=inbox] nav{flex-direction:column;border:0;gap:2px;margin:6px 0;align-items:stretch}
+body[data-theme=inbox] nav button{text-align:left;border:0;border-radius:8px;padding:10px 14px}
+body[data-theme=inbox] nav button.on{background:var(--green2);border:0}
+body[data-theme=inbox] section{min-width:0}
+body[data-theme=inbox] .cmt{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;padding:14px 8px;background:transparent}
+body[data-theme=inbox] .cmt:hover{background:var(--card)}
+body[data-theme=inbox] .acts{opacity:.55}
+body[data-theme=inbox] .cmt:hover .acts{opacity:1}
+body[data-theme=inbox] .cards{grid-template-columns:repeat(6,1fr)}
+body[data-theme=inbox] .stat{border:0;background:transparent;padding:8px 4px}
+body[data-theme=inbox] .panel{border:0;box-shadow:none;background:transparent;padding:14px 4px}

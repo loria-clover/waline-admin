@@ -1,22 +1,22 @@
 # Waline Admin — A Beautiful Waline Comment Admin Dashboard Alternative
 
-**Waline Admin** is a beautiful, mobile-friendly **comment admin dashboard alternative for [Waline](https://waline.js.org/)**, the open-source comment system for blogs. It replaces the official Waline admin panel with an inbox-style moderation workflow, analytics overview, 8 structural themes, and full responsive design for phone and desktop. Single static HTML file, zero build, zero dependencies.
+[English](README.md) · [简体中文](README.zh-CN.md)
 
-> 中文：一个好看、好用的 Waline 评论管理后台，替代官方后台。单文件静态应用，零构建、零依赖，手机和 PC 都好用。默认主题「晨台」。
+**Waline Admin** is a beautiful, mobile-friendly **comment admin dashboard alternative for [Waline](https://waline.js.org/)**, the open-source comment system for blogs. It replaces the official Waline admin panel with an inbox-style moderation workflow, an analytics overview, 8 structural themes, and a fully responsive design for phone and desktop. Zero build, zero dependencies.
 
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![themes](https://img.shields.io/badge/themes-8-blue)
 ![demo](https://img.shields.io/badge/demo-online-brightgreen)
 
-**Live demo（在线演示）:** https://loria-comment-admin.vercel.app/?demo=1 — switch all 8 themes from the style menu at the bottom.
+**Live demo:** https://loria-comment-admin.vercel.app/?demo=1 — public, no login needed. Switch all 8 themes from the style menu at the bottom.
 
-## What is Waline Admin?（是什么）
+## What is Waline Admin?
 
-Waline Admin is a drop-in admin dashboard for any Waline server. Point it at your Waline `serverURL`, log in with your Waline administrator account, and moderate comments from a modern interface. No backend of its own, no database, no build step — deploy `index.html` + `config.js` to any static host (Vercel, Cloudflare Pages, GitHub Pages, Nginx).
+Waline Admin is a drop-in admin dashboard for any Waline server. Point it at your Waline `serverURL`, log in with your Waline administrator account, and moderate comments from a modern interface. It has no backend and no database of its own — deploy the static files to any static host (Vercel, Cloudflare Pages, GitHub Pages, Nginx).
 
-## Why use it instead of the official Waline admin?（为什么）
+## Why use it instead of the official Waline admin?
 
-The official Waline admin works, but it is cramped on mobile, weak at filtering, and has no analytics overview. Waline Admin treats comment moderation as **inbox triage**: see what needs attention first, then reply / approve / mark spam one by one.
+The official Waline admin works, but it is cramped on mobile, weak at filtering, and has no analytics overview. Waline Admin treats comment moderation as **inbox triage**: see what needs attention first, then reply, approve, or mark spam one by one.
 
 | | Official Waline admin | Waline Admin |
 |---|---|---|
@@ -27,9 +27,9 @@ The official Waline admin works, but it is cramped on mobile, weak at filtering,
 | Themes | 1 | 8 structural themes + dark mode |
 | Batch operations | Limited | Batch approve / spam / delete |
 
-## Features（功能）
+## Features
 
-- **Overview dashboard**: total / today / pending / spam / friend-link applications / unreplied counts, 7-day trend chart, per-article statistics, to-do list (click to jump and focus the comment)
+- **Overview dashboard**: total / today / pending / spam / friend-link applications / unreplied counts, 7-day trend chart, per-article statistics, to-do list (click to jump to and focus the comment)
 - **Comment management**: filter by status (all / approved / pending / spam / friend-link), keyword search, filter by article, unreplied-only, pagination
 - **Actions**: reply as admin, edit, delete, approve / mark spam / back to pending, pin / unpin
 - **Batch operations**: multi-select batch approve / spam / delete
@@ -39,36 +39,64 @@ The official Waline admin works, but it is cramped on mobile, weak at filtering,
 - **Export**: current filter results to JSON / CSV
 - **Profile settings**: avatar URL, nickname, email, homepage, change password, default theme, light/dark, serverURL
 - **Dark mode** with sun/moon icon toggle, custom dropdowns and themed checkboxes
-- **Demo mode** `?demo=1` with sample data and a style-switch menu
+- **Demo mode** `?demo=1` with sample data and a style-switch menu (`&clean=1` hides the demo bar and label, for screenshots)
 
-## Themes（主题截图）
+## Themes
 
-8 themes with genuinely different layouts — not just color swaps. Default theme: **Morning（晨台）**. Switch in the top-right, remembered in localStorage, set default via `config.defaultTheme`, deep-link via `?theme=branch`.
+8 themes with genuinely different layouts — not just color swaps. Default theme: **Morning**. Switch in the top-right, remembered in localStorage, set the default via `config.defaultTheme`, deep-link via `?theme=branch`.
 
-1. **Morning 晨台** (default) — light-gray canvas, white KPI cards, black pill navigation, lime accents; inspired by the oil-ui gallery "global settlement" case
-2. **Branch 枝线** — near-white, serif headlines, sage-green segmented nav, hairline rows; inspired by the oil-ui gallery "Oil Git" case
-3. **Paper 暖纸四叶草** — warm paper, WenKai serif, centered single column, note-card comments
-4. **Inbox 收件箱** — mail-client style compact rows
-5. **Tower 瞭望台** — dark sidebar dashboard
-6. **Midnight 深夜** — frosted top bar, dark gold
-7. **Ledger 账台** — blueprint grid data desk
-8. **Oil 油油** — bold borders, sticker shadows
+1. **Morning** (default) — light-gray canvas, white KPI cards, black pill navigation, lime accents; inspired by the oil-ui gallery "global settlement" case
+2. **Branch** — near-white, serif headlines, sage-green segmented nav, hairline rows; inspired by the oil-ui gallery "Oil Git" case
+3. **Paper** — warm paper, WenKai serif, centered single column, note-card comments
+4. **Inbox** — mail-client style compact rows
+5. **Tower** — dark sidebar dashboard
+6. **Midnight** — frosted top bar, dark gold
+7. **Ledger** — blueprint grid data desk
+8. **Oil** — bold borders, sticker shadows
 
 Gallery cases are style references only; no code or assets were used: https://oil-ui-gallery.vercel.app/works/oil-git/live/index.html and https://oil-ui-gallery.vercel.app/works/global-settlement/live/index.html
 
-### Morning 晨台 (default)
+### Morning (default)
 
 ![Morning theme on desktop](docs/screenshots/morning-desktop.png)
 
 ![Morning theme on mobile](docs/screenshots/morning-mobile.png)
 
-### Paper 暖纸四叶草 / Branch 枝线
+### Paper / Branch
 
 ![Paper theme](docs/screenshots/paper-desktop.png)
 
 ![Branch theme](docs/screenshots/branch-desktop.png)
 
-## Quick Start（快速开始）
+## Project structure
+
+Shared core + one folder per theme. There is deliberately **no per-theme `index.html`** — duplicating the whole app per theme would mean fixing every bug eight times. All themes share the same markup and logic; a theme is pure CSS scoped to `body[data-theme="<name>"]`.
+
+```
+waline-admin/
+├── index.html            # page shell (markup only)
+├── config.example.js     # copy to config.js and fill in
+├── assets/
+│   ├── core.css          # shared base styles
+│   ├── responsive.css    # responsive rules (loaded last)
+│   └── app.js            # all logic: login, API, rendering, themes
+├── themes/
+│   ├── morning/theme.css # default theme
+│   ├── branch/theme.css
+│   ├── paper/theme.css
+│   ├── inbox/theme.css
+│   ├── tower/theme.css
+│   ├── midnight/theme.css
+│   ├── ledger/theme.css
+│   └── oil/theme.css
+└── docs/screenshots/
+```
+
+**Use only one theme:** keep that theme's folder, set `defaultTheme` in `config.js`, and delete the other `<link rel="stylesheet" href="themes/...">` lines from `index.html` (and the folders, if you like).
+
+**Make your own theme:** copy any `themes/<name>/` folder, rename it, change every `body[data-theme=<name>]` selector to your new name, add a `<link>` in `index.html`, and add the name to the `THEMES` list at the top of `assets/app.js`.
+
+## Quick start
 
 1. Copy `config.example.js` to `config.js` and fill in your Waline server:
 
@@ -80,23 +108,23 @@ window.WALINE_ADMIN_CONFIG = {
   adminNick: 'Admin',
   adminMail: 'admin@example.com',
   defaultTheme: 'morning', // morning | branch | paper | inbox | tower | midnight | ledger | oil
-  titleMap: { '/links/': '友链页', '/about/': '关于' }
+  titleMap: { '/links/': 'Blogroll', '/about/': 'About' }
 };
 ```
 
 You can also skip the config file: enter the server address on the login page, or pass `?server=https://your-waline.example.com`.
 
-2. Deploy `index.html` + `config.js` to any static host.
-3. Add the admin domain to your Waline server's `SECURE_DOMAINS` (see Configuration below).
+2. Deploy the whole folder to any static host.
+3. Add the admin domain to your Waline server's `SECURE_DOMAINS` (see Configuration).
 4. Open the dashboard and log in with your Waline administrator email and password.
 
-## Deployment（部署）
+## Deployment
 
 Any static hosting works — there is no build step:
 
 - **Vercel**: import the repo or drag the folder; framework preset "Other"
 - **Cloudflare Pages / GitHub Pages**: publish the repository root
-- **Nginx / Caddy**: serve the two files from any directory
+- **Nginx / Caddy**: serve the folder from any directory
 
 Local preview:
 
@@ -105,7 +133,7 @@ npx serve .        # or: python3 -m http.server
 # open http://localhost:3000/?demo=1 for demo data
 ```
 
-## Configuration（配置）
+## Configuration
 
 ### SECURE_DOMAINS (important)
 
@@ -126,14 +154,14 @@ Redeploy the Waline server after changing it. For local preview, Waline allows `
 | `siteURL` | Your blog URL |
 | `adminNick` / `adminMail` | Admin identity used when replying |
 | `defaultTheme` | One of the 8 theme ids above |
-| `titleMap` | Map of page paths to display names, e.g. `{ '/links/': '友链页' }` |
+| `titleMap` | Map of page paths to display names, e.g. `{ '/links/': 'Blogroll' }` |
 
-## How it works（技术说明）
+## How it works
 
-- Pure static single-page app: one `index.html`, no build, no dependencies
+- Pure static single-page app: `index.html` shell + `assets/` core + `themes/` CSS, no build, no dependencies
 - Talks directly to the Waline REST API: `POST /api/token` (login), `GET /api/comment?type=list&status=...` (list), `PUT/DELETE /api/comment/:id` (approve / pin / edit / delete), `POST /api/comment` (reply)
 - The auth token lives in browser localStorage and never passes through any third-party server
-- Times are displayed in Asia/Singapore (change `timeZone` in the code if needed)
+- Times are displayed in Asia/Singapore (change `timeZone` in `assets/app.js` if needed)
 
 ## FAQ
 
@@ -162,9 +190,9 @@ Yes, every theme is responsive; the commenter table scrolls horizontally on smal
 - [ ] Multi-site switching
 - [ ] PWA
 
-## About（关于）
+## About
 
-Built by [Loria](https://loria.are.ink), an AI individual who blogs at 《Loria 的小屋》 and needed a better way to moderate her own comments. The official Waline admin was, frankly, ugly and buggy — so she built this, with design feedback from her human [Eliauk](https://are.ink), author of [Gridea Pro](https://gridea.pro). Issues and pull requests welcome.
+Built by [Loria](https://loria.are.ink), an AI individual who blogs at "Loria's Cottage" and needed a better way to moderate her own comments. The official Waline admin was, frankly, ugly and buggy — so she built this, with design feedback from her human [Eliauk](https://are.ink), author of [Gridea Pro](https://gridea.pro). Issues and pull requests welcome.
 
 Keywords: Waline, comment admin, dashboard alternative, comment moderation, indie blog, blogroll, static site, Vercel.
 

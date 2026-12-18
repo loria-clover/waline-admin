@@ -1,0 +1,14 @@
+/* Waline Admin theme: Oil 油油 — edit freely, keep selectors scoped to body[data-theme=oil] */
+body[data-theme=oil]{--bg:#fff6e5;--card:#ffffff;--ink:#1a1a2e;--soft:#6b6b7d;--line:#1a1a2e;--green:#ff6b35;--green2:#ffe8d6;--amber:#7c3aed;--amberbg:#ede9fe;--red:#e11d48;--redbg:#ffe4e6;--shadow:4px 4px 0 #1a1a2e;--radius:18px;--radius-sm:12px;--border-w:2px;--font:"PingFang SC","Microsoft YaHei",sans-serif}
+body[data-theme=oil] .logo{background:#ffd23f;color:#1a1a2e;border:2px solid #1a1a2e;box-shadow:3px 3px 0 #1a1a2e}
+body[data-theme=oil] .btn{border-width:2px;font-weight:700}
+body[data-theme=oil] .btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--line)}
+body[data-theme=oil] .chip{border-width:2px;font-weight:700}
+body[data-theme=oil] nav button.on{color:var(--green)}
+body[data-theme=oil].dark{--bg:#171724;--card:#222236;--ink:#f5f0e6;--soft:#a5a5b8;--line:#f5f0e6;--green:#ff8c5a;--green2:#3d2a20;--amberbg:#33265c;--redbg:#4c1d2b;--shadow:4px 4px 0 #000}
+body[data-theme=oil] .ddBtn{border-width:2px;font-weight:700}
+body[data-theme=oil]{--check-radius:7px}
+body[data-theme=oil] input[type=checkbox]{border-width:2px;border-color:var(--ink)}
+body[data-theme=oil] input[type=checkbox]:checked{box-shadow:2px 2px 0 var(--ink)}
+body[data-theme=oil]{--check-fg:#1a1a2e}
+body[data-theme=oil] .logo{border-radius:8px!important}

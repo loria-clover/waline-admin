@@ -1,0 +1,95 @@
+/* Responsive rules — loaded last so they win over theme desktop rules */
+@media(max-width:640px){.wrap{padding:16px 12px 50px}.bar .nm{width:52%}.cards{grid-template-columns:repeat(3,1fr)}.stat b{font-size:22px}input[type=search]{flex:1}nav button{padding:8px 10px}}
+@media(max-width:640px){
+ .wrap{padding:18px 14px 56px}
+ header{gap:10px;padding-bottom:14px}
+ .btn,input,select,.themeSel{height:40px}
+ .btn.sm{height:36px;padding:0 12px}
+ .chip{height:38px}
+ nav{margin-bottom:16px}
+ nav button{padding:12px 12px}
+ .cards{gap:10px}
+ .stat{padding:13px 14px 11px}
+ .stat b{font-size:24px}
+ .panel{padding:16px}
+ .bar .nm{width:44%}
+ .cmt{padding:14px 16px}
+ .acts .btn{flex:1 1 calc(33.333% - 8px)}
+}
+@media(max-width:820px){
+ body[data-theme=inbox] .wrap,body[data-theme=tower] .wrap{display:block;padding:16px 14px 56px}
+ body[data-theme=tower] header{flex-direction:row;flex-wrap:wrap;align-items:center;border-radius:14px;padding:16px}
+ body[data-theme=tower] header .btn,body[data-theme=tower] header select{width:auto}
+ body[data-theme=tower] nav{flex-direction:row;background:transparent;padding:10px 0}
+ body[data-theme=tower] nav button{color:var(--soft)}body[data-theme=tower] nav button.on{background:var(--green2);color:var(--green)}
+ body[data-theme=tower] section{padding:0}
+ body[data-theme=tower] #tab-dash{display:block}
+ body[data-theme=inbox] nav{flex-direction:row}
+ body[data-theme=inbox] .cards,body[data-theme=tower] .cards{grid-template-columns:repeat(3,1fr)}
+ body[data-theme=paper] .cmt{padding:20px;transform:none}
+ body[data-theme=paper] .ttl{font-size:25px}
+}
+@media(max-width:820px){
+ body[data-theme=morning] .wrap{display:block;padding:16px 14px 56px}
+ body[data-theme=morning] header{flex-direction:row;flex-wrap:wrap;align-items:center;padding:6px 2px 12px}
+ body[data-theme=morning] header .btn,body[data-theme=morning] header select{width:auto}
+ body[data-theme=morning] nav{flex-direction:row;padding:6px 0 14px}
+ body[data-theme=morning] section{padding:0}
+ body[data-theme=morning] #tab-dash{display:block}
+ body[data-theme=morning] .cards{grid-template-columns:repeat(3,1fr)}
+ body[data-theme=morning] .panel{margin:14px 0}
+ body[data-theme=branch] .ttl{font-size:30px}
+ body[data-theme=branch] .stat{padding-right:16px;margin-right:16px}
+ body[data-theme=branch] .acts{opacity:1}
+}
+@media(max-width:640px){#demoBar{bottom:12px;padding:8px 10px;border-radius:22px;width:calc(100vw - 20px)}#demoBar button{padding:6px 11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:820px){
+ body[data-theme=morning] header,body[data-theme=tower] header{flex-direction:row;align-items:center}
+ body[data-theme=morning] .brand,body[data-theme=tower] .brand{flex-direction:row;align-items:center}
+ body[data-theme=morning] .topctl,body[data-theme=tower] .topctl{margin-left:auto;width:auto}
+ body[data-theme=morning] .themeSel,body[data-theme=tower] .themeSel{flex:none}
+ body[data-theme=tower] .menu{left:auto;right:0}
+ .setGrid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ header{gap:8px;flex-wrap:nowrap!important}.brand{min-width:0;flex:1}
+ .brand{gap:9px}.brand .sub{display:none}
+ .ttl{font-size:16px!important}
+ .themeSel{display:none}.logo{width:34px;height:34px}
+ .iconBtn,.avatarBtn{width:36px;height:36px}
+ .menu{width:min(230px,86vw)}
+ body[data-theme=paper] .wrap{padding-top:24px}
+}
+@media(min-width:821px){body[data-theme=morning] .cards,body[data-theme=tower] .cards,body[data-theme=inbox] .cards{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:720px){.filterBar{grid-template-columns:1fr auto}.filterBar .dd{grid-column:1}.checkPill{grid-column:2}.exportGrp{grid-column:1/-1;justify-content:flex-end}.filterBar input[type=search]{grid-column:1/-1}}
+@media(max-width:640px){.wrap{padding:16px 14px 64px!important}.ddBtn{height:36px;padding:0 12px;max-width:150px}header .dd{display:none}}
+@media(max-width:640px){
+ .wrap{padding-top:24px!important}
+ header{padding-bottom:16px!important}
+ nav{margin:16px 0 20px!important}
+ .brand .ttl{font-size:17px!important}
+}
+@media(max-width:720px){
+ .filterBar{flex-wrap:wrap}
+ .filterBar input[type=search]{flex:1 1 100%}
+ .filterBar .dd{flex:1 1 auto;min-width:0}
+ .filterBar .ddBtn{width:100%;max-width:none;justify-content:space-between}
+ .checkPill{padding:0 11px}
+ .exportGrp{gap:6px}
+ .exportGrp .btn{padding:0 11px}
+}
+@media(max-width:400px){
+ .checkPill{font-size:13px;padding:0 9px}
+ .exportGrp .btn{font-size:13px;padding:0 9px}
+}
+@media(max-width:720px){
+ .filterBar{gap:8px}
+ .filterBar .dd{flex:1 1 96px}
+ .filterBar .ddBtn{padding:0 10px;font-size:13.5px}
+ .checkPill{font-size:13px;padding:0 9px;gap:6px}
+ .exportGrp{gap:6px}
+ .exportGrp .btn{font-size:13px;padding:0 9px}
+}
+@media(max-width:720px){.filterBar .dd{flex:0 1 118px;min-width:104px}.filterBar .ddBtn{width:100%}}
+@media(max-width:640px){.logo{width:34px;height:34px}.logo svg{width:18px;height:18px}}

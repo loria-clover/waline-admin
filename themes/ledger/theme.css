@@ -1,0 +1,18 @@
+/* Waline Admin theme: Ledger 账台 — edit freely, keep selectors scoped to body[data-theme=ledger] */
+body[data-theme=ledger]{--bg:#eceff5;--card:#ffffff;--ink:#16203c;--soft:#5b6a8c;--line:#c9d2e4;--green:#2b4bd8;--green2:#e3e9fb;--amber:#b45309;--amberbg:#fdf0d5;--red:#c2262f;--redbg:#fbe3e4;--shadow:0 1px 0 rgba(22,32,60,.08);--radius:6px;--radius-sm:4px;--border-w:1px;--font:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body[data-theme=ledger]{background-image:linear-gradient(rgba(43,75,216,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,75,216,.05) 1px,transparent 1px);background-size:28px 28px}
+body[data-theme=ledger] .logo{background:#16203c;color:#fff;border-radius:4px;font-family:ui-monospace,Menlo,monospace}
+body[data-theme=ledger] .ttl{letter-spacing:.02em;text-transform:uppercase;font-size:17px}
+body[data-theme=ledger] .stat{border-top:3px solid var(--green)}
+body[data-theme=ledger] .stat b,body[data-theme=ledger] .meta,body[data-theme=ledger] td{font-variant-numeric:tabular-nums}
+body[data-theme=ledger] .stat b{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+body[data-theme=ledger] nav button{font-size:13px;letter-spacing:.08em}
+body[data-theme=ledger] nav button.on{border-bottom-width:3px}
+body[data-theme=ledger] .chip{border-radius:4px;font-size:13px}
+body[data-theme=ledger] .tag{border-radius:3px;font-family:ui-monospace,Menlo,monospace}
+body[data-theme=ledger] .panel h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+body[data-theme=ledger] .btn{font-size:13px}
+body[data-theme=ledger] .cmt.linkapp,body[data-theme=ledger] .cmt.waiting{border-left:3px solid var(--amber);background:linear-gradient(90deg,var(--amberbg),var(--card) 140px)}
+body[data-theme=ledger].dark{--bg:#0d1424;--card:#141d33;--ink:#e4eaf8;--soft:#8fa0c4;--line:#26345a;--green:#7d9bff;--green2:#1d2b52;--amberbg:#3a2c10;--redbg:#3d1a20;--shadow:none}
+body[data-theme=ledger]{--check-radius:3px}
+body[data-theme=ledger] .logo{border-radius:4px!important}

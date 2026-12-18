@@ -1,0 +1,14 @@
+/* Waline Admin theme: Midnight 深夜 — edit freely, keep selectors scoped to body[data-theme=midnight] */
+body[data-theme=midnight]{--bg:#0b0e14;--card:#121722;--ink:#e6e9f2;--soft:#8b93a7;--line:#232b3d;--green:#c9a86a;--green2:#2a2417;--amber:#e0b45c;--amberbg:#2e2716;--red:#e06c75;--redbg:#331d21;--shadow:0 8px 30px rgba(0,0,0,.45);--radius:14px;--radius-sm:9px}
+body[data-theme=midnight] .logo{background:linear-gradient(135deg,#c9a86a,#8a6d3b);color:#0b0e14}
+body[data-theme=midnight] .stat b{color:var(--green)}
+/* 4 深夜: glass topbar + floating pill nav */
+body[data-theme=midnight] .wrap{max-width:980px}
+body[data-theme=midnight] header{background:rgba(18,23,34,.75);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:16px 20px;position:sticky;top:14px;z-index:5}
+body[data-theme=midnight] nav{justify-content:center;border:0;margin:20px 0}
+body[data-theme=midnight] nav button{border:1px solid var(--line);border-radius:999px;margin:0 4px}
+body[data-theme=midnight] nav button.on{background:var(--green);color:#0b0e14;border-color:var(--green)}
+body[data-theme=midnight] .stat{text-align:center;border-radius:18px}
+body[data-theme=midnight] .cmt{border-radius:18px}
+body[data-theme=midnight] header{background:rgba(18,23,34,.75);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+body[data-theme=midnight]{--check-fg:#0b0e14}
