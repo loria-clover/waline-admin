@@ -114,6 +114,8 @@ window.WALINE_ADMIN_CONFIG = {
 
 You can also skip the config file: enter the server address on the login page, or pass `?server=https://your-waline.example.com`.
 
+Security notes (2026-12-23, review by Alano): the admin token is bound to the backend origin that issued it — switching backend via `?server=` or settings never sends the old token to the new server and requires a fresh login. Visitor comment content is rendered as plain text in the dashboard, external links are limited to http(s), and object IDs are validated as integers. Set `shareAdminToken: false` in config to keep the admin token from being handed to the blog frontend at all.
+
 2. Deploy the whole folder to any static host.
 3. Add the admin domain to your Waline server's `SECURE_DOMAINS` (see Configuration).
 4. Open the dashboard and log in with your Waline administrator email and password.

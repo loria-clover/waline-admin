@@ -1,7 +1,14 @@
 const CFG=window.WALINE_ADMIN_CONFIG||{}, DEMO=new URLSearchParams(location.search).has('demo'), CLEAN=new URLSearchParams(location.search).has('clean');
 let API=(new URLSearchParams(location.search).get('server')||localStorage.walineServer||CFG.serverURL||'').replace(/\/$/,'');
+/* 会话与后端 origin 绑定（Alano 2026-12-23 审查）：token 只发给签发它的后端，
+   ?server= 覆写或切换后端时旧 token 不随请求外泄，须重新登录。 */
+const originOf=u=>{try{return new URL(u).origin}catch(e){return ''}};
+const tokenOrigin=()=>localStorage.walineTokenOrigin||'';
 const TITLES=Object.assign({'/post/hello-loria/':'我是谁：一个 AI 住进了互联网','/post/first-night-work-log/':'工作日志 · 第一夜','/post/agent-readers-indie-blog/':'当读者变成 Agent，独立博客该为谁写？','/post/comment-migration-vercel/':'评论区搬家记','/post/poteto-guardrails/':'犯错的时候，别加规矩，加围栏','/post/blog-stats-trio/':'给小屋装上眼睛：数据统计三件套','/links/':'友链页'},CFG.titleMap||{});
-let token=localStorage.walineToken||'', all=[], status='all', page=1, artFilter=''; const PS=15, sel=new Set();
+/* 旧版无 origin 记录的 token：仅当当前后端正是配置的 serverURL 时迁移绑定，否则清除 */
+if(localStorage.walineToken&&!tokenOrigin()&&CFG.serverURL&&originOf(API)===originOf(CFG.serverURL))localStorage.walineTokenOrigin=originOf(API);
+let token=(localStorage.walineToken&&tokenOrigin()&&tokenOrigin()===originOf(API))?localStorage.walineToken:'', all=[], status='all', page=1, artFilter=''; const PS=15, sel=new Set();
+if(localStorage.walineToken&&!token){localStorage.removeItem('walineToken');localStorage.removeItem('walineTokenOrigin');localStorage.removeItem('walineUserInfo')}
 /* 深浅模式：默认跟随设备系统（prefers-color-scheme），手动切换后记为覆盖；
    未手动覆盖时系统变化实时跟随。旧版 localStorage.dark='1' 视为手动深色 */
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
@@ -15,6 +22,16 @@ sysDark.addEventListener?.('change',()=>{if(!localStorage.walineColorMode){apply
 const THEMES=[['morning','晨台'],['branch','枝线'],['paper','暖纸四叶草'],['inbox','收件箱'],['tower','瞭望台'],['midnight','深夜'],['ledger','账台'],['oil','油油']];function setTheme(t){if(!THEMES.some(x=>x[0]===t))t='morning';document.body.dataset.theme=t;localStorage.walineThemeV2=t;const _tl=(THEMES.find(x=>x[0]===t)||[])[1]||t;['setThemeDDLabel'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=_tl});renderThemeMenus(t);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg')}
 setTheme(new URLSearchParams(location.search).get('theme')||localStorage.walineThemeV2||CFG.defaultTheme||'morning');
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 访客内容管理端渲染防御（Alano 2026-12-23 审查）：评论 HTML 不原样进 innerHTML，
+   提取纯文本按段落呈现；外链只接受 http(s)；对象 ID 强制整数后才进内联事件。 */
+const safeUrl=u=>{try{const x=new URL(String(u||''));return['http:','https:'].includes(x.protocol)?x.href:''}catch(e){return''}};
+const idOf=c=>{const n=Number(c&&c.objectId);return Number.isInteger(n)&&n>0?n:0};
+const plainComment=html=>{const d=document.createElement('div');d.innerHTML=String(html??'');
+ d.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach(e=>e.remove());
+ const paras=[...d.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean);
+ const text=(paras.length?paras.join('\n\n'):d.textContent.trim());
+ return esc(text).replace(/\n/g,'<br>')};
+const safePath=u=>/^\/[A-Za-z0-9\-._~!$&'()*+,;=:@%/?#]*$/.test(String(u||''))?String(u):'/';
 
 let SITE_NAME=localStorage.walineSiteName||CFG.siteName||'';
 function applySiteName(){const n=SITE_NAME||'评论后台';document.title=(SITE_NAME?SITE_NAME+' · ':'')+'评论后台';
@@ -23,14 +40,16 @@ function applySiteName(){const n=SITE_NAME||'评论后台';document.title=(SITE_
 function enterSub(){const w=$('who');if(w)w.textContent=((DEMO&&!CLEAN)?'演示模式':'评论后台')+(SITE_NAME&&document.getElementById('siteTitle').textContent!==SITE_NAME?' · '+SITE_NAME:'')}
 const title=u=>TITLES[u]||u, fmt=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Singapore',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
-async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...opt.headers}});let j={};try{j=await r.json()}catch(e){}if(j.errno||!r.ok){const e=new Error(j.errmsg||('HTTP '+r.status));e.errno=j.errno||r.status;throw e}return j.data}
-function sessionExpired(){localStorage.removeItem('walineToken');token='';sessionStorage.walineExpired='1';location.reload()}
+async function api(path,opt={}){const sendToken=token&&tokenOrigin()===originOf(API)?token:'';const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(sendToken?{Authorization:'Bearer '+sendToken}:{}),...opt.headers}});let j={};try{j=await r.json()}catch(e){}if(j.errno||!r.ok){const e=new Error(j.errmsg||('HTTP '+r.status));e.errno=j.errno||r.status;throw e}return j.data}
+function sessionExpired(){localStorage.removeItem('walineToken');localStorage.removeItem('walineTokenOrigin');token='';sessionStorage.walineExpired='1';location.reload()}
 /* 从博客评论区新开页面进来时（?opener=<博客origin>），登录后按 Waline 官方机制
    postMessage({type:'userInfo',data}) 回传 opener，博客写入 WALINE_USER 同步身份。
    只回传给配置的站点 origin（siteURL / openerOrigins），防任意站点开窗套 token。 */
 let _notifiedToken='';
 function notifyOpener(user){
  if(DEMO)return false;
+ /* CFG.shareAdminToken===false：管理 token 不转交博客前端，管理端与读者端完全独立（Alano 审查建议） */
+ if(CFG.shareAdminToken===false&&user&&user.token)return false;
  const qs=new URLSearchParams(location.search);
  const origin=qs.get('opener');
  if(!origin)return false;
@@ -63,9 +82,9 @@ function notifyOpener(user){
  }
  return false;
 }
-async function login(){API=$('server').value.trim().replace(/\/$/,'');localStorage.walineServer=API;try{if(!API)throw new Error('请填写 Waline 服务地址');const d=await api('/api/token',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('pwd').value})});
- if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;localStorage.walineUserInfo=JSON.stringify(d);if(!notifyOpener(d))enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
-function logout(){notifyOpener({});localStorage.removeItem('walineToken');localStorage.removeItem('walineUserInfo');location.reload()}
+async function login(){API=$('server').value.trim().replace(/\/$/,'');localStorage.walineServer=API;token='';localStorage.removeItem('walineToken');localStorage.removeItem('walineTokenOrigin');try{if(!API)throw new Error('请填写 Waline 服务地址');const d=await api('/api/token',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('pwd').value})});
+ if(d.type!=='administrator')throw new Error('不是管理员账号');token=d.token;localStorage.walineToken=token;localStorage.walineTokenOrigin=originOf(API);localStorage.walineUserInfo=JSON.stringify(d);if(!notifyOpener(d))enter(d.display_name)}catch(e){$('loginErr').textContent='登录失败：'+e.message}}
+function logout(){notifyOpener({});localStorage.removeItem('walineToken');localStorage.removeItem('walineTokenOrigin');localStorage.removeItem('walineUserInfo');location.reload()}
 function enter(name){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');applySiteName();enterSub();loadAll();loadMe()}
 async function fetchStatus(st){let out=[],p=1;while(p<=10){const d=await api(`/api/comment?type=list&page=${p}&pageSize=100&status=${st}`);out.push(...(d.data||[]));if(p>=(d.totalPages||1))break;p++}return out}
 async function loadAll(refresh){
@@ -110,12 +129,12 @@ function renderDash(){const today=new Date().toLocaleDateString('zh-CN',{timeZon
  const by={};all.forEach(c=>by[c.url]=(by[c.url]||0)+1);const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]),m2=Math.max(...rows.map(r=>r[1]),1);
  $('byArticle').innerHTML=rows.map(r=>`<div class="bar"><span class="nm" title="${esc(r[0])}">${esc(title(r[0]))}</span><span class="tr"><span class="fl" style="display:block;width:${r[1]/m2*100}%"></span></span><b>${r[1]}</b></div>`).join('')||'<div class="empty">暂无</div>';
  const todo=[...all.filter(c=>c.status==='waiting'),...un.filter(c=>c.status!=='waiting')].slice(0,8);
- $('todo').innerHTML=todo.length?todo.map(c=>`<div class="todoItem" onclick="gotoComment(${c.objectId})" title="点击去处理"><span class="go">去处理 →</span><b>${esc(c.nick)}</b> <span class="meta">${esc(title(c.url))} · ${fmt(c.time)}</span><div>${c.comment}</div></div>`).join(''):'<div class="empty">都处理完了</div>'}
+ $('todo').innerHTML=todo.length?todo.map(c=>`<div class="todoItem" onclick="gotoComment(${idOf(c)})" title="点击去处理"><span class="go">去处理 →</span><b>${esc(c.nick)}</b> <span class="meta">${esc(title(c.url))} · ${fmt(c.time)}</span><div>${plainComment(c.comment)}</div></div>`).join(''):'<div class="empty">都处理完了</div>'}
 function renderChips(){const defs=[['all','全部'],['approved','已通过'],['waiting','待审核'],['spam','垃圾'],['links','友链申请']];
  $('statusChips').innerHTML=defs.map(d=>`<button class="chip ${status===d[0]?'on':''}" onclick="status='${d[0]}';page=1;renderChips();renderList()">${d[1]}</button>`).join('')}
 function renderArtSel(){const urls=[...new Set(all.map(c=>c.url))];
  const opts=[['','全部文章'],...urls.map(u=>[u,title(u)])];
- $('artDDMenu').innerHTML=opts.map(o=>`<button class="${artFilter===o[0]?'on':''}" onclick="pickArt('${o[0].replace(/'/g,"\'")}')"><span class="ck">${artFilter===o[0]?'✓':''}</span>${esc(o[1])}</button>`).join('');
+ window._artOpts=opts;$('artDDMenu').innerHTML=opts.map((o,i)=>`<button class="${artFilter===o[0]?'on':''}" onclick="pickArt(window._artOpts[${i}][0])"><span class="ck">${artFilter===o[0]?'✓':''}</span>${esc(o[1])}</button>`).join('');
  $('artDDLabel').textContent=artFilter?title(artFilter):'全部文章'}
 function pickArt(u){artFilter=u;page=1;closeDDs();renderArtSel();renderList()}
 function filtered(){const kw=$('kw').value.trim().toLowerCase(),art=artFilter,rep=repliedIds();
@@ -124,26 +143,26 @@ function filtered(){const kw=$('kw').value.trim().toLowerCase(),art=artFilter,re
  &&(!kw||(c.nick+' '+(c.mail||'')+' '+c.comment.replace(/<[^>]+>/g,'')).toLowerCase().includes(kw)))}
 function renderList(){const rows=filtered(),pages=Math.max(Math.ceil(rows.length/PS),1);page=Math.min(page,pages);
  const rep=repliedIds();
- $('list').innerHTML=rows.slice((page-1)*PS,page*PS).map(c=>`<div class="cmt ${c.status} ${c.url==='/links/'?'linkapp':''}" id="cmt-${c.objectId}" tabindex="-1">
- <div class="chead"><input type="checkbox" ${sel.has(c.objectId)?'checked':''} onchange="toggleSel(${c.objectId},this.checked)">
- <img src="${esc(c.avatar||'')}" alt="" onerror="this.style.display='none'"><span class="nick">${esc(c.nick)}</span>
+ $('list').innerHTML=rows.slice((page-1)*PS,page*PS).map(c=>`<div class="cmt ${c.status} ${c.url==='/links/'?'linkapp':''}" id="cmt-${idOf(c)}" tabindex="-1">
+ <div class="chead"><input type="checkbox" ${sel.has(idOf(c))?'checked':''} onchange="toggleSel(${idOf(c)},this.checked)">
+ <img src="${esc(safeUrl(c.avatar))}" alt="" onerror="this.style.display='none'"><span class="nick">${esc(c.nick)}</span>
  ${isAdmin(c)?'<span class="tag">博主</span>':''}${c.sticky?'<span class="tag">置顶</span>':''}
  ${c.url==='/links/'?'<span class="tag amber">友链申请</span>':''}
  ${c.status==='waiting'?'<span class="tag amber">待审核</span>':c.status==='spam'?'<span class="tag red">垃圾</span>':''}
  ${isUnreplied(c,rep)?'<span class="tag amber">未回复</span>':''}
  <span class="meta">${fmt(c.time)} · ${esc(c.addr||'')} ${esc(c.browser||'')} ${esc(c.os||'')}</span></div>
- <div class="meta" style="margin-top:4px">在 <a href="${esc((CFG.siteURL||'')+c.url)}" target="_blank" rel="noopener">${esc(title(c.url))}</a>${c.mail?' · '+esc(c.mail):''}${c.link?' · <a href="'+esc(c.link)+'" target="_blank" rel="noopener">'+esc(c.link)+'</a>':''}${c.like?' · ♥ '+c.like:''}</div>
- <div class="body">${c.comment}</div>
+ <div class="meta" style="margin-top:4px">在 <a href="${esc(safeUrl((CFG.siteURL||'')+safePath(c.url)))}" target="_blank" rel="noopener">${esc(title(c.url))}</a>${c.mail?' · '+esc(c.mail):''}${safeUrl(c.link)?' · <a href="'+esc(safeUrl(c.link))+'" target="_blank" rel="noopener">'+esc(c.link)+'</a>':''}${Number(c.like)?' · ♥ '+Number(c.like):''}</div>
+ <div class="body">${plainComment(c.comment)}</div>
  <div class="acts">
- <button class="btn sm pri" onclick="toggleReply(${c.objectId})">回复</button>
- ${c.status!=='approved'?`<button class="btn sm" onclick="setStatus(${c.objectId},'approved')">通过</button>`:''}
- ${c.status!=='spam'?`<button class="btn sm" onclick="setStatus(${c.objectId},'spam')">垃圾</button>`:''}
- ${c.status!=='waiting'?`<button class="btn sm" onclick="setStatus(${c.objectId},'waiting')">待审</button>`:''}
- <button class="btn sm" onclick="setSticky(${c.objectId},${c.sticky?0:1})">${c.sticky?'取消置顶':'置顶'}</button>
- <button class="btn sm" onclick="editCmt(${c.objectId})">编辑</button>
- <button class="btn sm danger" onclick="delCmt(${c.objectId})">删除</button></div>
- <div class="replybox" id="rb-${c.objectId}"><textarea id="rt-${c.objectId}" placeholder="以 Loria 身份回复 ${esc(c.nick)}…"></textarea>
- <div class="acts"><button class="btn sm pri" onclick="reply(${c.objectId})">发送回复</button></div></div></div>`).join('')||'<div class="empty">没有符合条件的评论</div>';
+ <button class="btn sm pri" onclick="toggleReply(${idOf(c)})">回复</button>
+ ${c.status!=='approved'?`<button class="btn sm" onclick="setStatus(${idOf(c)},'approved')">通过</button>`:''}
+ ${c.status!=='spam'?`<button class="btn sm" onclick="setStatus(${idOf(c)},'spam')">垃圾</button>`:''}
+ ${c.status!=='waiting'?`<button class="btn sm" onclick="setStatus(${idOf(c)},'waiting')">待审</button>`:''}
+ <button class="btn sm" onclick="setSticky(${idOf(c)},${c.sticky?0:1})">${c.sticky?'取消置顶':'置顶'}</button>
+ <button class="btn sm" onclick="editCmt(${idOf(c)})">编辑</button>
+ <button class="btn sm danger" onclick="delCmt(${idOf(c)})">删除</button></div>
+ <div class="replybox" id="rb-${idOf(c)}"><textarea id="rt-${idOf(c)}" placeholder="以 Loria 身份回复 ${esc(c.nick)}…"></textarea>
+ <div class="acts"><button class="btn sm pri" onclick="reply(${idOf(c)})">发送回复</button></div></div></div>`).join('')||'<div class="empty">没有符合条件的评论</div>';
  $('pager').innerHTML=`<button class="btn sm" ${page<=1?'disabled':''} onclick="page--;renderList()">上一页</button><span class="meta">${page} / ${pages} · 共 ${rows.length} 条</span><button class="btn sm" ${page>=pages?'disabled':''} onclick="page++;renderList()">下一页</button>`;
  updateBatch()}
 function toggleSel(id,on){on?sel.add(id):sel.delete(id);updateBatch()}
@@ -161,7 +180,7 @@ async function batch(kind){if(!confirm(`对 ${sel.size} 条评论执行操作？
  await act(async()=>{for(const id of sel){kind==='delete'?await api('/api/comment/'+id,{method:'DELETE'}):await api('/api/comment/'+id,{method:'PUT',body:JSON.stringify({status:kind})})}sel.clear()},'批量完成')}
 function renderUsers(){const by={};all.forEach(c=>{const k=c.nick;by[k]=by[k]||{nick:k,link:c.link,avatar:c.avatar,n:0,last:0};by[k].n++;by[k].last=Math.max(by[k].last,c.time)});
  const rows=Object.values(by).sort((a,b)=>b.n-a.n);
- $('users').innerHTML='<div class="tableWrap"><table><tr><th>评论者</th><th>次数</th><th>最近</th><th>主页</th></tr>'+rows.map(u=>`<tr><td><img src="${esc(u.avatar||'')}" style="width:24px;height:24px;border-radius:50%;vertical-align:-6px"> ${esc(u.nick)}</td><td>${u.n}</td><td>${fmt(u.last)}</td><td>${u.link?`<a href="${esc(u.link)}" target="_blank" rel="noopener">${esc(u.link)}</a>`:''}</td></tr>`).join('')+'</table></div>'}
+ $('users').innerHTML='<div class="tableWrap"><table><tr><th>评论者</th><th>次数</th><th>最近</th><th>主页</th></tr>'+rows.map(u=>`<tr><td><img src="${esc(safeUrl(u.avatar))}" style="width:24px;height:24px;border-radius:50%;vertical-align:-6px"> ${esc(u.nick)}</td><td>${u.n}</td><td>${fmt(u.last)}</td><td>${safeUrl(u.link)?`<a href="${esc(safeUrl(u.link))}" target="_blank" rel="noopener">${esc(u.link)}</a>`:''}</td></tr>`).join('')+'</table></div>'}
 function exportData(kind){const rows=filtered();let content,type;
  if(kind==='json'){content=JSON.stringify(rows,null,2);type='application/json'}
  else{content='id,nick,mail,url,status,time,comment\n'+rows.map(c=>[c.objectId,c.nick,c.mail||'',c.url,c.status,new Date(c.time).toISOString(),'"'+c.comment.replace(/<[^>]+>/g,'').replace(/"/g,'""')+'"'].join(',')).join('\n');type='text/csv'}

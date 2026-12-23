@@ -3,6 +3,7 @@ window.WALINE_ADMIN_CONFIG = {
   siteName: 'My Blog',
   siteURL: 'https://example.com',
   adminNick: 'Admin',
+  shareAdminToken: true, // false = never hand the admin token to the blog frontend (admin/reader fully separate)
   openerOrigins: [], // extra blog origins allowed to receive login state via postMessage (siteURL origin is always allowed)
   adminMail: 'admin@example.com',
   defaultTheme: 'morning',
